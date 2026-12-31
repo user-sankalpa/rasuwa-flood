@@ -38,7 +38,8 @@ b{font-weight:400}#cap{white-space:pre-line}#words{display:grid;gap:4px}#full{ju
 #shut{display:grid;place-items:center;width:44px;height:44px;margin:-12px}#step #shut svg,#bar #shutw svg{width:20px;height:20px;fill:currentColor;stroke:none;transition:scale .3s}
 #low{position:fixed;z-index:1;left:var(--m);bottom:var(--m);width:var(--side)}
 #view{margin-left:var(--left);height:var(--h);display:grid;place-items:center}
-#pic{display:block;position:relative;width:var(--pw);aspect-ratio:var(--r);-webkit-tap-highlight-color:transparent;touch-action:manipulation pinch-zoom}#pic img{display:block;width:100%;height:100%;object-fit:contain}#pic img+img{position:absolute;inset:0}
+#pic{display:block;position:relative;width:var(--pw);aspect-ratio:var(--r);-webkit-tap-highlight-color:transparent;touch-action:manipulation pinch-zoom}#pic img{display:block;width:100%;height:100%;object-fit:contain}/* The originals are HDR. They get their extra light gently, once they are complete. */
+#pic img{transition:dynamic-range-limit 1.2s}#pic img+img{position:absolute;inset:0;dynamic-range-limit:standard}
 #all{margin-left:var(--left);padding:var(--m) var(--m) var(--m) 0;display:grid;gap:14px;grid-template-columns:repeat(5,1fr)}
 #all button{display:block;aspect-ratio:3/4;overflow:hidden;content-visibility:auto;background:var(--low)}#all img{display:block;width:100%;height:100%;object-fit:cover}#all button:not(.ok) img{opacity:0!important}
 /* Pointing at a photo: the page dims a little around it. In All photos, the others lose some colour and step back. */
@@ -48,7 +49,7 @@ b{font-weight:400}#cap{white-space:pre-line}#words{display:grid;gap:4px}#full{ju
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Close look: the opened photo fills the window. Click, scroll or pinch to zoom, drag to look around. */
 #pic{cursor:zoom-in}[data-zoom] #pic{position:fixed;inset:0;z-index:5;width:100vw;height:var(--h);aspect-ratio:auto;background:var(--bg);overflow:hidden;touch-action:none;outline:0}[data-zoom=in] #pic{cursor:grab}[data-zoom=in] #pic:active{cursor:grabbing}
-[data-zoom] #pic img{pointer-events:none;transform:translate(var(--x),var(--y)) scale(var(--z));transition:transform .45s cubic-bezier(.2,.7,.2,1);user-select:none}[data-pace=soft] #pic img{transition:transform .14s ease-out}[data-pace=now] #pic img{transition:none}
+[data-zoom] #pic img{pointer-events:none;transform:translate(var(--x),var(--y)) scale(var(--z));transition:transform .45s cubic-bezier(.2,.7,.2,1),dynamic-range-limit 1.2s;user-select:none}[data-pace=soft] #pic img{transition:transform .14s ease-out,dynamic-range-limit 1.2s}[data-pace=now] #pic img{transition:none}
 #bar{display:none;position:fixed;z-index:6;left:50%;bottom:20px;translate:-50% 0;background:var(--bg);align-items:center}[data-zoom] #bar{display:flex}#bar button{min-width:46px;height:44px;display:grid;place-items:center;padding:0 8px}#bar svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.5}#bar button:disabled{opacity:.35;cursor:default}#shutz{padding:0 18px 0 12px!important}
 #msg{position:fixed;left:var(--m);top:var(--m)}#msg:empty{display:none}
 @media(min-width:1900px){#all{grid-template-columns:repeat(6,1fr)}}
@@ -123,7 +124,7 @@ const cropOf=(im,p)=>{if(!p.crop)return;const[x,y,z]=p.crop,o=`${x*100}% ${y*100
 /* The gallery loads only what is on screen and just below it, a few photos at a time and the nearest first, so a fast scroll never leaves a queue behind. Until a photo arrives, its place shows its own colour. */
 const line=new Set;let flying=0,soon=0;const landed=b=>{if(b.fly){b.fly=false;flying--;pump()}},far=b=>{const r=b.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight?r.top/1e4:Math.abs(r.top)+1e4};
 let rush=0,lastY=0,lastT=0;addEventListener('scroll',()=>{const n=performance.now();if(Math.abs(scrollY-lastY)>2.5*Math.max(8,n-lastT))rush=n;lastY=scrollY;lastT=n},{passive:true});
-const pump=()=>{if(!soon)soon=setTimeout(()=>{soon=0;if(performance.now()-rush<140)return pump();if(line.size)for(const e of[...spare.values()])if(e.idle)e.halt();for(const[,b]of[...line].map(b=>[far(b),b]).sort((a,b)=>a[0]-b[0])){if(flying>=10)break;line.delete(b);b.fly=true;flying++;b.firstChild.src=first(b.p)}if(!line.size&&!flying)rest()},30)};
+const pump=()=>{if(!soon)soon=setTimeout(()=>{soon=0;if(!hung(at.v))return;if(performance.now()-rush<140)return pump();if(line.size)for(const e of[...spare.values()])if(e.idle)e.halt();for(const[,b]of[...line].map(b=>[far(b),b]).sort((a,b)=>a[0]-b[0])){if(flying>=10)break;line.delete(b);b.fly=true;flying++;b.firstChild.src=first(b.p)}if(!line.size&&!flying)rest()},30)};
 const eye=new IntersectionObserver(es=>{for(const e of es){const b=e.target;if(b.classList.contains('ok')){if(e.isIntersecting)sharpen(b)}else if(e.isIntersecting){if(!b.fly)line.add(b)}else{line.delete(b);if(b.fly){b.firstChild.removeAttribute('src');landed(b)}}}pump()},{rootMargin:'70% 0px'});
 /* Large places get a larger copy as soon as the light one is up. */
 const sharpen=b=>{if(b.sharp||b.clientWidth*Math.min(devicePixelRatio,2)*(b.p.crop?.[2]||1)<=760)return;b.sharp=true;const h=new Image,u=at.v=='pick'?mid(b.p):src(b.p,'thumb'),k='#'+u;spare.set(k,{halt(){spare.delete(k);b.sharp=false;h.src=''}});h.src=u;h.decode().then(()=>{spare.delete(k);b.firstChild.onload=null;b.firstChild.src=h.src},()=>{})};
