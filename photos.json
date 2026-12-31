@@ -4,6 +4,8 @@
   "file": "001.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/001.jpg",
+  "bytes": 3287871,
   "web": true,
   "from": "IMG_3543.JPG|3324676"
  },
@@ -12,6 +14,8 @@
   "file": "002.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/002.jpg",
+  "bytes": 3809362,
   "web": true,
   "from": "IMG_3558.JPG|3814393"
  },
@@ -20,6 +24,8 @@
   "file": "003.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/003.jpg",
+  "bytes": 6664982,
   "web": true,
   "from": "IMG_3559.JPG|6703542"
  },
@@ -28,6 +34,8 @@
   "file": "004.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/004.jpg",
+  "bytes": 2978605,
   "web": true,
   "from": "IMG_3573.JPG|3009692"
  },
@@ -37,6 +45,8 @@
   "w": 1200,
   "h": 1600,
   "feature": 1,
+  "orig": "orig/005.jpg",
+  "bytes": 3028488,
   "full": true,
   "web": true,
   "from": "IMG_3574.JPG|3059996"
@@ -46,6 +56,8 @@
   "file": "006.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/006.jpg",
+  "bytes": 3376810,
   "web": true,
   "from": "IMG_3575.JPG|3408827"
  },
@@ -54,6 +66,8 @@
   "file": "007.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/007.jpg",
+  "bytes": 2230616,
   "web": true,
   "from": "IMG_3576.JPG|2258163"
  },
@@ -62,6 +76,8 @@
   "file": "008.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/008.jpg",
+  "bytes": 2398652,
   "web": true,
   "from": "IMG_3577.JPG|2426570"
  },
@@ -70,6 +86,8 @@
   "file": "009.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/009.jpg",
+  "bytes": 2095620,
   "web": true,
   "from": "IMG_3578.JPG|2122146"
  },
@@ -78,6 +96,8 @@
   "file": "010.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/010.jpg",
+  "bytes": 6763781,
   "web": true,
   "from": "IMG_3579.JPG|6801319"
  },
@@ -86,6 +106,8 @@
   "file": "011.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/011.jpg",
+  "bytes": 7481220,
   "web": true,
   "from": "IMG_3580.JPG|7518743"
  },
@@ -95,6 +117,8 @@
   "w": 1200,
   "h": 1600,
   "feature": 10,
+  "orig": "orig/012.jpg",
+  "bytes": 6208806,
   "full": true,
   "web": true,
   "from": "IMG_3643.JPG|6253112"
@@ -105,6 +129,8 @@
   "w": 1200,
   "h": 1600,
   "feature": 6,
+  "orig": "orig/013.jpg",
+  "bytes": 4701515,
   "full": true,
   "web": true,
   "from": "IMG_3659.JPG|4706514"
@@ -114,6 +140,8 @@
   "file": "015.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/015.jpg",
+  "bytes": 8870584,
   "web": true,
   "from": "IMG_3699.JPG|8875949"
  },
@@ -122,6 +150,8 @@
   "file": "016.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/016.jpg",
+  "bytes": 4469755,
   "web": true,
   "from": "IMG_3700.JPG|4514446"
  },
@@ -130,6 +160,8 @@
   "file": "017.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/017.jpg",
+  "bytes": 6883287,
   "web": true,
   "from": "IMG_3717.JPG|6888966"
  },
@@ -139,6 +171,8 @@
   "w": 1200,
   "h": 1600,
   "feature": 11,
+  "orig": "orig/018.jpg",
+  "bytes": 3018396,
   "full": true,
   "web": true,
   "from": "IMG_3718.JPG|3045597"
@@ -148,6 +182,8 @@
   "file": "019.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/019.jpg",
+  "bytes": 5904881,
   "web": true,
   "from": "IMG_3732.JPG|5943214"
  },
@@ -157,6 +193,8 @@
   "w": 1200,
   "h": 1600,
   "feature": 7,
+  "orig": "orig/020.jpg",
+  "bytes": 4258122,
   "full": true,
   "web": true,
   "from": "IMG_3740.JPG|4301266"
@@ -166,6 +204,8 @@
   "file": "021.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/021.jpg",
+  "bytes": 2508751,
   "web": true,
   "from": "IMG_3749.JPG|2540768"
  },
@@ -174,6 +214,8 @@
   "file": "022.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/022.jpg",
+  "bytes": 3771111,
   "web": true,
   "from": "IMG_3753.JPG|3806226"
  },
@@ -182,6 +224,8 @@
   "file": "023.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/023.jpg",
+  "bytes": 3455429,
   "web": true,
   "from": "IMG_3756.JPG|3487697"
  },
@@ -190,6 +234,8 @@
   "file": "024.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/024.jpg",
+  "bytes": 2169149,
   "web": true,
   "from": "IMG_3759.JPG|2196735"
  },
@@ -198,6 +244,8 @@
   "file": "025.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/025.jpg",
+  "bytes": 4655659,
   "web": true,
   "from": "IMG_3760.JPG|4689853"
  },
@@ -207,6 +255,8 @@
   "w": 1200,
   "h": 1600,
   "feature": 8,
+  "orig": "orig/026.jpg",
+  "bytes": 4530070,
   "full": true,
   "web": true,
   "from": "IMG_3770.JPG|4564139"
@@ -216,6 +266,8 @@
   "file": "027.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/027.jpg",
+  "bytes": 3834691,
   "web": true,
   "from": "IMG_3771.JPG|3867174"
  },
@@ -224,6 +276,8 @@
   "file": "028.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/028.jpg",
+  "bytes": 5274425,
   "web": true,
   "from": "IMG_3781.JPG|5312149"
  },
@@ -233,6 +287,8 @@
   "w": 1200,
   "h": 1600,
   "feature": 9,
+  "orig": "orig/029.jpg",
+  "bytes": 4824490,
   "full": true,
   "web": true,
   "from": "IMG_3783.JPG|4860526"
@@ -242,6 +298,8 @@
   "file": "030.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/030.jpg",
+  "bytes": 5717023,
   "web": true,
   "from": "IMG_3789.JPG|5755252"
  },
@@ -250,6 +308,8 @@
   "file": "031.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/031.jpg",
+  "bytes": 5234398,
   "web": true,
   "from": "IMG_3790.JPG|5271913"
  },
@@ -259,6 +319,8 @@
   "w": 1200,
   "h": 1600,
   "feature": 2,
+  "orig": "orig/032.jpg",
+  "bytes": 5214920,
   "full": true,
   "web": true,
   "from": "IMG_3791.JPG|5253643"
@@ -269,6 +331,9 @@
   "w": 1200,
   "h": 1600,
   "feature": 4,
+  "orig": "orig/033.jpg",
+  "bytes": 5562787,
+  "full": true,
   "web": true,
   "from": "IMG_3792.JPG|5604066"
  },
@@ -277,6 +342,8 @@
   "file": "034.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/034.jpg",
+  "bytes": 4906480,
   "web": true,
   "from": "IMG_3793.JPG|4947041"
  },
@@ -285,6 +352,8 @@
   "file": "035.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/035.jpg",
+  "bytes": 4932736,
   "web": true,
   "from": "IMG_3799.JPG|4971840"
  },
@@ -293,6 +362,8 @@
   "file": "036.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/036.jpg",
+  "bytes": 4460752,
   "web": true,
   "from": "IMG_3804.JPG|4497004"
  },
@@ -302,6 +373,8 @@
   "w": 1200,
   "h": 1600,
   "feature": 5,
+  "orig": "orig/037.jpg",
+  "bytes": 4809032,
   "full": true,
   "web": true,
   "from": "IMG_3805.JPG|4846113"
@@ -312,6 +385,8 @@
   "w": 1200,
   "h": 1600,
   "feature": 3,
+  "orig": "orig/038.jpg",
+  "bytes": 3825297,
   "full": true,
   "web": true,
   "from": "IMG_3815.JPG|3858336"
@@ -321,6 +396,8 @@
   "file": "039.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/039.jpg",
+  "bytes": 3680471,
   "web": true,
   "from": "IMG_3816.JPG|3714213"
  },
@@ -329,6 +406,8 @@
   "file": "040.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/040.jpg",
+  "bytes": 5281681,
   "web": true,
   "from": "IMG_3828.JPG|5287360"
  },
@@ -337,6 +416,8 @@
   "file": "041.jpg",
   "w": 1200,
   "h": 1600,
+  "orig": "orig/041.jpg",
+  "bytes": 2946116,
   "web": true,
   "from": "IMG_3830.JPG|2978902"
  },
