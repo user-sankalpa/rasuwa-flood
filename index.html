@@ -33,10 +33,14 @@ b{font-weight:400}#cap{white-space:pre-line}#words{display:grid;gap:4px}#full{ju
 #all{margin-left:var(--left);padding:var(--m) var(--m) var(--m) 0;display:grid;gap:14px;grid-template-columns:repeat(5,1fr)}
 #all button{display:block;aspect-ratio:3/4;overflow:hidden;content-visibility:auto}#all img{display:block;width:100%;height:100%;object-fit:cover}
 /* Pointing at a photo: the page dims a little around it. In All photos, the others lose some colour and step back. */
-@media(hover:hover){#nav button:hover,#shut:hover{background-size:100% 2px}#step button:hover path,body:has(#pic:hover) #next path{transform:none}body:has(#pic:hover),body:has(#all button:hover){background:var(--low)}
+@media(hover:hover){#nav button:hover,#shut:hover{background-size:100% 2px}#step button:hover path{transform:none}body:has(#pic:hover),body:has(#all button:hover){background:var(--low)}
  #all img{transition:filter .55s,opacity .55s}#all:has(button:hover) button:not(:hover) img{filter:grayscale(.35);opacity:.72}.grid #cap{min-height:1.4em}}
 [data-sort] #all button{cursor:grab}#all .held{opacity:.2}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Close look: the opened photo fills the window. Click, scroll or pinch to zoom, drag to look around. */
+#pic{cursor:zoom-in}[data-zoom] #pic{position:fixed;inset:0;z-index:5;width:100vw;height:var(--h);aspect-ratio:auto;background:var(--bg);overflow:hidden;touch-action:none;outline:0}[data-zoom=in] #pic{cursor:grab}[data-zoom=in] #pic:active{cursor:grabbing}
+[data-zoom] #pic img{pointer-events:none;transform:translate(var(--x),var(--y)) scale(var(--z));transition:transform .45s cubic-bezier(.2,.7,.2,1);user-select:none}[data-pace=soft] #pic img{transition:transform .14s ease-out}[data-pace=now] #pic img{transition:none}
+#bar{display:none;position:fixed;z-index:6;left:50%;bottom:20px;translate:-50% 0;background:var(--bg);align-items:center}[data-zoom] #bar{display:flex}#bar button{min-width:46px;height:44px;display:grid;place-items:center;padding:0 8px}#bar svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.5}#bar button:disabled{opacity:.35;cursor:default}#shutz{padding:0 18px 0 12px!important}
 #msg{position:fixed;left:var(--m);top:var(--m)}#msg:empty{display:none}
 @media(min-width:1900px){#all{grid-template-columns:repeat(6,1fr)}}
 @media(max-width:1150px){#all{grid-template-columns:repeat(4,1fr)}}
@@ -57,6 +61,7 @@ b{font-weight:400}#cap{white-space:pre-line}#words{display:grid;gap:4px}#full{ju
 <div id="low"><div id="words"><p id="t1" lang="ne" hidden></p><h1 id="t2"></h1><p id="cap" hidden></p><a id="full" target="_blank" rel="noopener" hidden>Full size</a></div>
 <nav id="nav" hidden><button id="goF">Featured</button><span aria-hidden="true">/</span><button id="goA">All photos</button></nav><button id="look"><i></i></button></div>
 <section id="all" aria-label="All photos" hidden></section>
+<div id="bar"><button id="zout" aria-label="Zoom out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10h18"/></svg></button><button id="zin" aria-label="Zoom in"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10h18M10 1v18"/></svg></button><button id="shutz">Close</button></div>
 <p id="msg" role="status"></p>
 <script type="module">
 /* photos.json: [{id, file, w, h, feature (order), caption, crop ([x, y, zoom] of the small picture in All photos), orig}]
@@ -69,40 +74,61 @@ const mid=p=>src(p,p.web||urls[p.file]?.web?'web':p.full||urls[p.file]?.full?'fu
 const spread=l=>{const n=l.length,o=[],u=new Set;for(let k=0;o.length<n;k++){let j=Math.round(k*.6180339887*n)%n;while(u.has(j))j=(j+1)%n;u.add(j);o.push(l[j])}return o};
 const arranged=(l,o)=>{if(!o)return spread(l);const n=new Map(o.map((id,i)=>[String(id),i]));return l.map((p,i)=>[n.get(String(p.id))??1e6+i,p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])};
 const fetchPic=u=>{let e=seen.get(u);if(!e){const im=new Image;im.decoding='async';im.src=u;e={im,ok:false};e.done=im.decode().then(()=>{e.ok=true},()=>{seen.delete(u);throw 0});e.done.catch(()=>{});seen.set(u,e);if(seen.size>14){const k=seen.keys().next().value;seen.delete(k)}}return e};
-const list=()=>at.v=='f'?F:G;
+const list=()=>at.v=='f'||at.v=='pick'?F:G;
 /* Small copy at once, then the sharper one, then the original itself. */
 let cur=null;const put=async p=>{if(cur===p.id)return;cur=p.id;const t=++turn,alt=p.caption||'Photo '+(at.i+1),set=u=>{const im=seen.get(u)?.im.cloneNode()||Object.assign(new Image,{src:u});im.alt=alt;im.draggable=false;$('pic').replaceChildren(im)};
  $('pic').dataset.id=p.id;const m=mid(p);if(!fetchPic(m).ok)set(src(p,'thumb'));const l=list(),near=[l[at.i+1],l[at.i-1]].filter(Boolean);
  try{await fetchPic(m).done;if(t!=turn)return;set(m)}catch{}for(const n of near)fetchPic(mid(n));
- const b=best(p);if(b==m||navigator.connection?.saveData)return;await new Promise(r=>setTimeout(r,350));if(t!=turn)return;const im=new Image;im.src=b;
+ const b=best(p);if(b==m||navigator.connection?.saveData&&!Z)return;await new Promise(r=>setTimeout(r,350));if(t!=turn)return;const im=new Image;im.src=b;
  const stop=setInterval(()=>{if(t!=turn){clearInterval(stop);im.src=''}},200);try{await im.decode();if(t==turn){im.alt=alt;im.draggable=false;im.dataset.best='';$('pic').replaceChildren(im)}}catch{}clearInterval(stop)};
 const fitTitle=()=>{const t=$('t1');if(t.hidden)return;t.style.fontSize='';const w=t.parentNode.clientWidth-(innerWidth<=700?36:0),r=document.createRange();r.selectNodeContents(t);const k=w/r.getBoundingClientRect().width;if(k<1)t.style.fontSize=parseFloat(getComputedStyle(t).fontSize)*k*.99+'px'};
 const link=()=>at.v=='all'?'#all':at.v=='p'?'#all/'+G[at.i].id:at.i?'#'+(at.i+1):location.pathname+location.search;
-const show=(to,how)=>{if(at.v=='all'&&to.v!='all')scroll=scrollY;const from=at;at=to;const all=at.v=='all',l=list(),p=all?null:l[at.i];document.body.className=all?'grid':'photo';
- $('view').hidden=all;$('all').hidden=!all;$('step').hidden=all;$('nav').hidden=!F.length;$('t1').hidden=!(at.v=='f'&&at.i==0&&S.title);$('goF').toggleAttribute('aria-current',at.v=='f');$('goA').toggleAttribute('aria-current',at.v!='f');
+const wall=v=>v=='all'||v=='pick';
+const show=(to,how)=>{if(wall(at.v)&&!wall(to.v))scroll=scrollY;const from=at;if(wall(to.v)&&from.v!=to.v&&wall(from.v))scroll=0;at=to;const all=wall(at.v),l=list(),p=all?null:l[at.i];document.body.className=all?'grid':'photo';
+ $('view').hidden=all;$('all').hidden=!all;$('step').hidden=all;$('nav').hidden=!F.length;$('t1').hidden=!(at.v=='f'&&at.i==0&&S.title);$('goF').toggleAttribute('aria-current',at.v=='f'||at.v=='pick');$('goA').toggleAttribute('aria-current',at.v!='f'&&at.v!='pick');
  $('cap').textContent=p?.caption||'';$('cap').hidden=!p?.caption;$('full').hidden=!(p&&(p.orig||urls[p.file]?.orig));if(!$('full').hidden)$('full').href=src(p,'orig');
- if(p){$('num').textContent=`${at.i+1} / ${l.length}`;$('shut').hidden=at.v!='p';$('prev').disabled=!at.i;$('next').disabled=at.v=='p'&&at.i==l.length-1;$('pic').setAttribute('aria-label',(p.caption||'Photo '+(at.i+1))+'. Next photo');document.documentElement.style.setProperty('--r',p.w/p.h);put(p)}else{turn++;if(!$('pic').querySelector('[data-best]'))cur=null}
- fitTitle();if(how&&!draft)history[how](null,'',link());
- if(all){grid();scrollTo(0,scroll);if(from.v=='p'){const c=$('all').children[from.i];c?.scrollIntoView({block:'nearest'});c?.focus({preventScroll:true})}}else scrollTo(0,0)};
-const step=k=>{if(at.v=='all')return;const i=at.i+k;if(i<0)return;if(i>=list().length)return show({v:'all'},'pushState');show({v:at.v,i},'replaceState')};
+ if(p){$('num').textContent=`${at.i+1} / ${l.length}`;$('shut').hidden=at.v!='p';$('prev').disabled=!at.i;$('next').disabled=at.v=='p'&&at.i==l.length-1;$('pic').setAttribute('aria-label',(p.caption||'Photo '+(at.i+1))+'. Zoom in');document.documentElement.style.setProperty('--r',p.w/p.h);put(p)}else{turn++;if(!$('pic').querySelector('[data-best]'))cur=null}
+ if(Z){if(all)unzoom();else place(1,0,0,'now')}fitTitle();if(how&&!draft)history[how](null,'',link());
+ if(all){grid();scrollTo(0,scroll);if(from.v=='p'||at.v=='pick'&&from.v=='f'){const c=$('all').children[from.i];c?.scrollIntoView({block:'nearest'});c?.focus({preventScroll:true})}}else scrollTo(0,0)};
+const step=k=>{if(wall(at.v))return;const i=at.i+k;if(i<0)return;if(i>=list().length)return Z||show({v:'all'},'pushState');show({v:at.v,i},'replaceState')};
 const cropOf=(im,p)=>{if(!p.crop)return;const[x,y,z]=p.crop,o=`${x*100}% ${y*100}%`;im.style.objectPosition=im.style.transformOrigin=o;im.style.transform=`scale(${z})`};
-const grid=()=>{if(built)return;built=true;$('all').replaceChildren(...G.map((p,i)=>{const b=document.createElement('button'),im=new Image;im.loading=i<20?'eager':'lazy';im.decoding='async';im.alt=p.caption||'Photo '+(i+1);im.src=src(p,'thumb');cropOf(im,p);b.append(im);b.p=p;b.onclick=()=>show({v:'p',i:G.indexOf(p)},'pushState');if(draft)sortable(b,im);return b}))};
+const grid=()=>{if(built==at.v)return;built=at.v;const one=at.v=='pick'?'f':'p';$('all').replaceChildren(...list().map((p,i)=>{const b=document.createElement('button'),im=new Image;im.loading=i<20?'eager':'lazy';im.decoding='async';im.alt=p.caption||'Photo '+(i+1);im.src=src(p,'thumb');cropOf(im,p);b.append(im);b.p=p;b.onclick=()=>show({v:one,i:list().indexOf(p)},'pushState');if(draft)sortable(b,im);return b}))};
 /* In the owner's preview, photos can be dragged into order (or moved with Alt and the arrow keys). */
-let held=null;const settle=()=>{const g=[...$('all').children].map(b=>b.p);if(g.every((p,i)=>p==G[i]))return;G=g;parent.postMessage({order:G.map(p=>p.id)},location.origin)};
+let held=null;const settle=()=>{const g=[...$('all').children].map(b=>b.p);if(g.every((p,i)=>p==list()[i]))return;const pick=at.v=='pick',ids=g.map(p=>p.id);if(pick)F=g;else G=g;parent.postMessage(pick?{front:ids}:{order:ids},location.origin)};
 const sortable=(b,im)=>{im.draggable=false;b.draggable=true;b.ondragstart=e=>{held=b;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','');setTimeout(()=>b.classList.add('held'))};b.ondragend=()=>{b.classList.remove('held');held=null;settle()};
  b.onkeydown=e=>{const t=e.altKey&&(e.key=='ArrowLeft'?b.previousElementSibling:e.key=='ArrowRight'?b.nextElementSibling:null);if(!t)return;e.preventDefault();e.key=='ArrowLeft'?t.before(b):t.after(b);b.focus();settle()}};
 if(draft){document.documentElement.dataset.sort='';$('all').ondragover=e=>{if(!held)return;e.preventDefault();const t=e.target.closest('#all button');if(!t||t==held)return;held.compareDocumentPosition(t)&4?t.after(held):t.before(held)};$('all').ondrop=e=>e.preventDefault()}
 const read=()=>{const h=location.hash.slice(1);if(h=='all')return{v:'all'};if(h.startsWith('all/')){const i=G.findIndex(p=>p.id==h.slice(4));return i<0?{v:'all'}:{v:'p',i}}const i=+h-1;return F.length?{v:'f',i:F[i]?i:0}:{v:'all'}};
-$('pic').onclick=()=>{if(!swiped)step(1)};$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);$('goF').onclick=()=>show({v:'f',i:0},'pushState');$('goA').onclick=()=>show({v:'all'},'pushState');$('shut').onclick=()=>show({v:'all'},'pushState');
-addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key=='ArrowRight')step(1);else if(e.key=='ArrowLeft')step(-1);else if(e.key=='Escape'&&at.v=='p')show({v:'all'},'pushState')});
+/* ---- close look ---- */
+let Z=null,moved=false,tapped=0,base=null,kind='mouse';const root=document.documentElement,pts=new Map,lim=(v,a,b)=>Math.min(b,Math.max(a,v));
+const size=()=>{const W=innerWidth,H=innerHeight,r=parseFloat(root.style.getPropertyValue('--r')),fw=Math.min(W,H*r);return{W,H,fw,fh:fw/r,max:Math.max(4,1.5*($('pic').querySelector('img')?.naturalWidth||0)/fw)}};
+const put3=(z,x,y,pace)=>{Z={z,x,y};root.dataset.zoom=z>1.01?'in':'';root.dataset.pace=pace||'';const s=$('pic').style;s.setProperty('--z',z);s.setProperty('--x',x+'px');s.setProperty('--y',y+'px');$('zout').disabled=z<=1.01;$('zin').disabled=z>=size().max-.01};
+const place=(z,x,y,pace)=>{const{W,H,fw,fh,max}=size();z=lim(z,1,max);const a=Math.max(0,(fw*z-W)/2),b=Math.max(0,(fh*z-H)/2);put3(z,lim(x,-a,a),lim(y,-b,b),pace)};
+const zoomTo=(z,cx,cy,pace)=>{z=lim(z,1,size().max);const px=cx-innerWidth/2,py=cy-innerHeight/2,k=z/Z.z;place(z,px-(px-Z.x)*k,py-(py-Z.y)*k,pace)};
+const near=()=>{const{W,fw}=size();return lim(W/fw,2.2,3.5)};
+/* It grows from where the photo is, towards the point that was clicked. */
+const zoom=(cx,cy,z)=>{const b=$('pic').getBoundingClientRect(),{W,H,fw,fh}=size(),r=fw/fh;for(const i of['step','low'])$(i).inert=true;put3(Math.min(b.width,b.height*r)/fw,b.x+b.width/2-W/2,b.y+b.height/2-H/2,'now');$('pic').getBoundingClientRect();if(!draft)history.pushState(null,'',location.href);
+ if(z)zoomTo(z,cx,cy);else place(1,0,0);if(!$('pic').querySelector('[data-best]')&&navigator.connection?.saveData){cur=null;put(list()[at.i])}};
+const unzoom=()=>{Z=null;pts.clear();delete root.dataset.zoom;delete root.dataset.pace;for(const i of['step','low'])$(i).inert=false};
+const leave=()=>{if(draft)unzoom();else history.back()};
+$('pic').onclick=e=>{if(e.detail&&(swiped||moved||Date.now()-tapped<500))return;const c=e.detail?[e.clientX,e.clientY]:[innerWidth/2,innerHeight/2];if(!Z)zoom(...c,kind=='touch'?0:near());else tap(...c)};
+const tap=(x,y)=>Z.z>1.01?place(1,0,0):zoomTo(near(),x,y);
+$('zin').onclick=()=>zoomTo(Z.z*1.5,innerWidth/2,innerHeight/2);$('zout').onclick=()=>zoomTo(Z.z/1.5,innerWidth/2,innerHeight/2);$('shutz').onclick=leave;
+$('pic').addEventListener('wheel',e=>{if(!Z){if(!e.ctrlKey||e.deltaY>0)return;e.preventDefault();return zoom(0,0,0)}e.preventDefault();zoomTo(Z.z*Math.exp(-e.deltaY*(e.deltaMode?30:1)*(e.ctrlKey?.012:.0022)),e.clientX,e.clientY,e.ctrlKey?'now':'soft')},{passive:false});
+const grip=()=>{const p=[...pts.values()];base={...Z,x0:(p[0][0]+(p[1]||p[0])[0])/2,y0:(p[0][1]+(p[1]||p[0])[1])/2,d:p[1]?Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]):0}};
+$('pic').onpointerdown=e=>{kind=e.pointerType;moved=pts.size>0;if(!Z||e.button)return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(kind!='touch')$('pic').setPointerCapture(e.pointerId);grip()};
+$('pic').onpointermove=e=>{if(!Z||!pts.has(e.pointerId)||pts.size>2)return;pts.set(e.pointerId,[e.clientX,e.clientY]);const b=base;grip();const n=base;base=b;if(!moved&&Math.hypot(n.x0-b.x0,n.y0-b.y0)<6)return;moved=true;const z=lim(b.d?b.z*n.d/b.d:b.z,1,size().max),k=z/b.z,X=innerWidth/2,Y=innerHeight/2;place(z,n.x0-X-(b.x0-X-b.x)*k,n.y0-Y-(b.y0-Y-b.y)*k,'now')};
+$('pic').onpointerup=$('pic').onpointercancel=e=>{if(!pts.delete(e.pointerId))return;if(pts.size)grip();else if(kind=='touch'&&!moved&&e.type=='pointerup'){tapped=Date.now();tap(e.clientX,e.clientY)}};
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);$('goF').onclick=()=>show({v:'f',i:0},'pushState');$('goA').onclick=()=>show({v:'all'},'pushState');$('shut').onclick=()=>show({v:'all'},'pushState');
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key=='ArrowRight')step(1);else if(e.key=='ArrowLeft')step(-1);else if(Z&&(e.key=='+'||e.key=='='))$('zin').click();else if(Z&&e.key=='-')$('zout').click();else if(e.key=='Escape'&&Z)leave();else if(e.key=='Escape'&&at.v=='p')show({v:'all'},'pushState')});
 let tx=null,swiped=false;$('pic').addEventListener('touchstart',e=>{swiped=false;tx=e.touches.length==1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
-$('pic').addEventListener('touchend',e=>{if(!tx)return;const c=e.changedTouches[0],dx=c.clientX-tx[0],dy=c.clientY-tx[1];if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){swiped=true;setTimeout(()=>swiped=false,350);step(dx<0?1:-1)}},{passive:true});
+$('pic').addEventListener('touchend',e=>{if(!tx||Z?.z>1.01)return;const c=e.changedTouches[0],dx=c.clientX-tx[0],dy=c.clientY-tx[1];if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){swiped=true;setTimeout(()=>swiped=false,350);step(dx<0?1:-1)}},{passive:true});
 const look=(v,keep)=>{document.documentElement.dataset.look=v;document.querySelector('meta[name=theme-color]').content=v=='dark'?'#12181b':'#cbd0d0';$('look').setAttribute('aria-label',v=='dark'?'Light mode':'Dark mode');if(keep&&!draft)try{localStorage.setItem('flood-look',v)}catch{}};
 look(document.documentElement.dataset.look);$('look').onclick=()=>look(document.documentElement.dataset.look=='dark'?'light':'dark',true);
-const hint=e=>{if(at.v!='all')return;const c=e.type=='mouseover'?e.target.closest('#all button'):null,p=c&&G[[...$('all').children].indexOf(c)];$('cap').textContent=p?.caption||'';$('cap').hidden=!p?.caption};$('all').onmouseover=$('all').onmouseleave=hint;
-history.scrollRestoration='manual';addEventListener('popstate',()=>{if(!draft)show(read())});addEventListener('resize',fitTitle);document.fonts.ready.then(fitTitle);
+const hint=e=>{if(!wall(at.v))return;const c=e.type=='mouseover'?e.target.closest('#all button'):null,p=c?.p;$('cap').textContent=p?.caption||'';$('cap').hidden=!p?.caption};$('all').onmouseover=$('all').onmouseleave=hint;
+history.scrollRestoration='manual';addEventListener('popstate',()=>{if(draft)return;if(Z){unzoom();history.replaceState(null,'',link());return}show(read())});addEventListener('resize',()=>{fitTitle();if(Z)place(Z.z,Z.x,Z.y,'now')});document.fonts.ready.then(fitTitle);
 const boot=(photos,site,id,view)=>{P=photos;S=site;built=false;F=P.filter(p=>p.feature).sort((a,b)=>a.feature-b.feature);G=arranged(P,S.order);$('t1').textContent=S.title;$('t2').textContent=S.title2;document.title=S.title2||S.title;
- let to=view?{v:view}:draft?at:read();if(id){const i=F.findIndex(p=>p.id==id);to=i<0?{v:'p',i:G.findIndex(p=>p.id==id)}:{v:'f',i}}if(to.v!='all'&&!(to.v=='f'?F:G)[to.i])to={v:F.length?'f':'all',i:0};show(to);document.fonts.load('200 58px Martel',S.title||'').then(fitTitle,()=>{})};
+ let to=view?{v:view}:draft?at:read();if(id){const i=F.findIndex(p=>p.id==id);to=i<0?{v:'p',i:G.findIndex(p=>p.id==id)}:{v:'f',i}}if(!wall(to.v)&&!(to.v=='f'?F:G)[to.i])to={v:F.length?'f':'all',i:0};show(to);document.fonts.load('200 58px Martel',S.title||'').then(fitTitle,()=>{})};
 if(draft){addEventListener('message',e=>{if(e.origin==location.origin&&e.source==parent&&e.data?.photos){urls=e.data.urls;if(e.data.look)look(e.data.look);boot(e.data.photos,e.data.site,e.data.id,e.data.view)}});parent.postMessage('ready',location.origin)}
 else Promise.all([fetch('photos.json',{cache:'no-cache'}).then(r=>r.json()),fetch('site.json',{cache:'no-cache'}).then(r=>r.json())]).then(a=>{boot(...a);
  /* Anonymous visitor count (GoatCounter, no cookies), once the owner has added a code on the edit page. */
