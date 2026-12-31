@@ -1,0 +1,19 @@
+name: Move site files to the top folder
+on:
+  push:
+    paths: [.github/workflows/move.yml]
+permissions:
+  contents: write
+jobs:
+  move:
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test -d rasuwa-flood-website || exit 0
+          git mv rasuwa-flood-website/* .
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git commit -m "Move site files to the top folder"
+          git push
