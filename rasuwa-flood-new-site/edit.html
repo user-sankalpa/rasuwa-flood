@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Edit the photo site</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<style>
+:root{--bg:#dcdcd7;--card:#efeeea;--ink:#1a1613;--dim:#5d554b;--line:#a59d91;--mud:#5b4531}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Noto Sans Devanagari",sans-serif}
+[hidden]{display:none!important}h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:23px;margin:0}p{margin:6px 0;max-width:66ch}.dim{color:var(--dim)}a{color:inherit}
+main{padding:28px max(16px,3vw) 120px;max-width:1500px;margin:auto;display:grid;gap:56px}
+input:not([type=checkbox]):not([type=range]),textarea,select{font:inherit;padding:9px 11px;border:1px solid var(--line);background:#fff;color:inherit;width:100%;min-height:44px;border-radius:4px}
+textarea{field-sizing:content;resize:vertical;min-height:66px;display:block}input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--mud)}input[type=range]{width:100%;height:32px;accent-color:var(--mud);margin:0}
+button,.btn{font:inherit;min-height:44px;padding:8px 15px;border:1px solid var(--line);background:#fff;color:inherit;cursor:pointer;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:hover:not(:disabled),.btn:hover{border-color:var(--ink)}.main{background:var(--mud);color:#fff;border-color:var(--mud)}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+:focus-visible{outline:3px solid #a3672d;outline-offset:2px}
+#login{max-width:660px;margin:auto;padding:9vh 20px}#login ol{padding-left:22px;display:grid;gap:12px}#login label{display:block;margin:16px 0}.tick{display:flex!important;gap:10px;align-items:center}#err{color:#9a2410}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(16px,3vw);display:flex;flex-wrap:wrap;gap:10px;align-items:center}#msg{flex:1 1 260px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.head{display:grid;gap:10px;margin-bottom:18px}
+#front{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.f{background:var(--card);padding:12px;border-radius:6px;display:grid;gap:10px;align-content:start}.f.over{outline:3px solid var(--mud)}.f.lift{opacity:.4}
+.shot{position:relative;height:300px;background:#cfcec8;display:grid;place-items:center;cursor:grab;overflow:hidden}.shot img{display:block;max-width:100%;max-height:300px;height:auto}
+.shot b{position:absolute;left:8px;top:8px;min-width:32px;height:32px;padding:0 8px;background:var(--ink);color:#fff;display:grid;place-items:center;border-radius:4px;font-weight:600}
+.shot div{position:relative}.shot i{position:absolute;left:0;right:0;border:2px solid #fff;box-shadow:0 0 0 400px #0007;pointer-events:none}.shot div{overflow:hidden}
+.f .row button{flex:1 1 0;padding:8px}.f label{display:grid;gap:4px;font-size:14px;color:var(--dim)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px}
+.c{background:var(--card);border-radius:6px;overflow:hidden;display:grid;align-content:start;content-visibility:auto;contain-intrinsic-size:auto 330px}.c .pic{height:190px;padding:0;border:0;border-radius:0;background:#cfcec8;width:100%;display:grid;place-items:center;overflow:hidden}.c .pic img{width:100%;height:190px;object-fit:cover;display:block}
+.c.off .pic img{opacity:.5}.c>div{padding:10px;display:grid;gap:8px}.c label{display:flex;gap:8px;align-items:center;min-height:32px}.c small{color:var(--dim);overflow-wrap:anywhere}.c textarea{min-height:44px;font-size:14px;padding:7px 9px}
+#titles{display:grid;gap:14px;max-width:560px}#titles label{display:grid;gap:4px}
+#who{max-width:640px}#nums{display:flex;flex-wrap:wrap;gap:10px 44px;margin:0 0 18px}#nums div{display:grid}#nums b{font-size:38px;line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums}#lands{list-style:none;margin:0 0 14px;padding:0}#lands li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:7px 0}#lands i{grid-column:1/-1;height:6px;background:var(--mud);justify-self:start;min-width:3px}#join{display:grid;gap:12px;max-width:640px}#join ol{margin:0;padding-left:22px;display:grid;gap:8px}#join label{display:grid;gap:4px}#join button{justify-self:start}
+#show{position:fixed;inset:0;z-index:20;background:#161311;color:#fff;display:grid;grid-template-rows:auto 1fr}#show .row{padding:8px 14px}#show button{background:none;color:#fff;border-color:#776d61}#show button[aria-pressed=true]{background:#fff;color:#161311}#show span{flex:1}
+#show iframe{border:0;width:100%;height:100%;background:#cccdc9;justify-self:center}#show.phone iframe{width:390px;max-width:100%}
+</style></head><body>
+<form id="login"><h1>Edit the photo site</h1><p>You need a GitHub key once. This browser can remember it.</p>
+<ol><li><a id="mk" target="_blank" rel="noopener">Open GitHub's key page</a>. The name, one-year expiry and permission are already filled in.</li><li>Under “Repository access”, choose “Only select repositories” and pick <strong id="rn"></strong>, plus any other whose name starts with it.</li><li>Click “Generate token”, copy the key, and paste it here.</li></ol>
+<label>GitHub key<input id="key" type="password" autocomplete="off" required></label>
+<label class="tick"><input id="keep" type="checkbox" checked> Remember it in this browser</label>
+<button class="main">Open the editor</button><p id="err" role="alert"></p><p class="dim">The key goes only to GitHub. Don't share it: anyone who has it can change the site.</p></form>
+<div id="app" hidden><div id="bar"><button class="main" id="save" disabled>Publish</button><button id="look">Preview</button><span id="msg" role="status"></span><button id="undo" disabled>Undo last publish</button><a class="btn" href="./" target="_blank" rel="noopener">View site</a><button id="out">Sign out</button></div>
+<main><section><div class="head"><h2>Visitors</h2><p class="dim" id="whomsg" role="status"></p></div><div id="who" hidden><div id="nums"></div><ul id="lands"></ul><div class="row"><button id="again">Refresh</button><button id="leave">Change counter</button><label class="row"><input id="mine" type="checkbox"> Leave out my own visits from this browser</label></div></div>
+<form id="join" hidden><ol><li><a href="https://www.goatcounter.com/signup" target="_blank" rel="noopener">Make a free GoatCounter account</a>. Its “code” can be any short name, such as rasuwa-flood.</li><li>There, click your name at the top, open “API”, and make a key that can read statistics.</li><li>Enter the code and the key here, then press Publish.</li></ol><label>Code<input id="gc" required pattern="[A-Za-z0-9\-]+" autocapitalize="off" autocomplete="off" spellcheck="false"></label><label>GoatCounter key<input id="gk" type="password" autocomplete="off" required></label><button class="main">Connect</button></form></section>
+<section><div class="head"><h2>Feature photos</h2><p class="dim">These fill the front page, in this order. Drag a picture to move it. About 10 works best.</p></div><div id="front"></div></section>
+<section><div class="head"><h2>All photos</h2><p class="dim" id="libmsg"></p>
+<div class="row"><button id="folder">Choose photo folder</button><label class="btn">Add single photos<input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden></label><button id="every" hidden></button></div>
+<div class="row" id="filter" role="group" aria-label="Show"></div></div><div id="grid"></div></section>
+<section><div class="head"><h2>Title</h2></div><div id="titles"><label>First line<input id="t1"></label><label>Second line<input id="t2"></label></div></section></main></div>
+<div id="show" hidden><div class="row"><button id="pc" aria-pressed="true">Computer</button><button id="ph" aria-pressed="false">Phone</button><span></span><button id="shut">Close preview</button></div><iframe title="Preview of the site"></iframe></div>
+<input id="dir" type="file" webkitdirectory multiple hidden>
+<script type="module">
+/* Removes metadata (GPS, date, camera, notes) and nothing else. The picture data is copied byte for byte: no resizing, no recompression.
+   Kept on purpose: colour profile, rotation, and the HDR layer that phones store after the main picture. */
+const txt=(b,i,s)=>[...s].every((c,k)=>b[i+k]==c.charCodeAt(0)),join=a=>{const o=new Uint8Array(a.reduce((n,x)=>n+x.length,0));let p=0;for(const x of a){o.set(x,p);p+=x.length}return o};
+function jpegPart(b,i,main){const v=new DataView(b.buffer,b.byteOffset),out=[b.slice(i,i+2)];let turn=1,mpf=null,p=i+2,scan=false;
+ for(;;){if(p+1>=b.length){if(!scan)throw Error('cut off');break}
+  if(b[p]!=255)throw Error('not a clean JPEG');while(b[p+1]==255)p++;const m=b[p+1];if(m==0xD9){out.push(b.slice(p,p+2));p+=2;break}
+  const n=v.getUint16(p+2),e=p+2+n,d=p+4;let keep=!(m>=0xE0&&m<=0xEF||m==0xFE);
+  if(m==0xE0)keep=txt(b,d,'JFIF')&&n==16;if(m==0xEE)keep=txt(b,d,'Adobe');
+  if(m==0xE2)keep=txt(b,d,'ICC_PROFILE')||txt(b,d,'urn:iso:std:iso:ts:21496');
+  if(m==0xE1&&txt(b,d,'Exif')){const t=d+6,le=b[t]==0x49,q=t+v.getUint32(t+4,le);for(let k=0,c=v.getUint16(q,le);k<c;k++)if(v.getUint16(q+2+k*12,le)==0x112)turn=v.getUint16(q+10+k*12,le)}
+  if(main&&m==0xE2&&txt(b,d,'MPF\0')){const t=d+4,le=b[t]==0x49,q=t+v.getUint32(t+4,le);for(let k=0,c=v.getUint16(q,le);k<c;k++)if(v.getUint16(q+2+k*12,le)==0xB002){const a=t+v.getUint32(q+10+k*12,le),cnt=v.getUint32(q+6+k*12,le)/16;mpf={t,items:Array.from({length:cnt},(_,j)=>({off:v.getUint32(a+j*16+8,le)}))}}}
+  /* The phone's HDR layer needs its own small gain numbers; only those are kept from its notes. */
+  if(!main&&m==0xE1&&txt(b,d,'http://ns.adobe.com/xap/1.0/')){const x=new TextDecoder().decode(b.slice(d+29,e)),aux=x.match(/AuxiliaryImageType[>="']+([^<"']+)/)?.[1],num=[...x.matchAll(/((?:HDRGainMap|hdrgm):[A-Za-z]+)(?:>|=")\s*([-\d.TrueFals]+)\s*(?:<|")/g)];
+   if(aux||num.length)out.push(app1(`http://ns.adobe.com/xap/1.0/\0<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:apdi="http://ns.apple.com/pixeldatainfo/1.0/" xmlns:HDRGainMap="http://ns.apple.com/HDRGainMap/1.0/" xmlns:hdrgm="http://ns.adobe.com/hdr-gain-map/1.0/">${aux?`<apdi:AuxiliaryImageType>${aux}</apdi:AuxiliaryImageType>`:''}${num.map(([,k,w])=>`<${k}>${w}</${k}>`).join('')}</rdf:Description></rdf:RDF></x:xmpmeta>`))}
+  if(keep)out.push(b.slice(p,e));p=e;
+  if(m==0xDA){scan=true;const s=p;while(p<b.length&&!(b[p]==255&&b[p+1]!==0&&b[p+1]!=255&&!(b[p+1]>=0xD0&&b[p+1]<=0xD7)))p++;out.push(b.subarray(s,p))}}
+ return{out,turn,mpf,end:p}}
+const app1=s=>{const t=new TextEncoder().encode(s);return join([Uint8Array.of(255,0xE1,t.length+2>>8,t.length+2&255),t])};
+const isMap=(b,i)=>{const s=new TextDecoder('latin1').decode(b.slice(i,i+70000));return s.includes('urn:iso:std:iso:ts:21496')||/hdrgainmap|hdr-gain-map/.test(s)};
+function cleanJpeg(b){const a=jpegPart(b,0,true),extra=[];
+ for(const{off}of a.mpf?.items.slice(1)||[]){const i=a.mpf.t+off;if(b[i]!=255||b[i+1]!=0xD8||!isMap(b,i))continue;try{extra.push(join(jpegPart(b,i,false).out))}catch{}}
+ const head=[a.out[0]];let rest=a.out.slice(1);if(rest[0]?.[1]==0xE0)head.push(rest.shift());
+ if(a.turn>1&&a.turn<9)head.push(Uint8Array.of(255,0xE1,0,34,69,120,105,102,0,0,77,77,0,42,0,0,0,8,0,1,1,18,0,3,0,0,0,1,0,a.turn,0,0,0,0,0,0));
+ if(!extra.length){rest=rest.filter(s=>!(s[1]==0xE2&&txt(s,4,'urn:iso')));return join([...head,...rest])}
+ const n=extra.length+1,at=join(head).length+8,seg=new Uint8Array(8+50+n*16),w=new DataView(seg.buffer);seg.set([255,0xE2]);w.setUint16(2,seg.length-2);seg.set([77,80,70,0,77,77,0,42,0,0,0,8,0,3],4);
+ const tag=(k,id,ty,c,val)=>{const o=18+k*12;w.setUint16(o,id);w.setUint16(o+2,ty);w.setUint32(o+4,c);val instanceof Array?seg.set(val,o+8):w.setUint32(o+8,val)};tag(0,0xB000,7,4,[48,49,48,48]);tag(1,0xB001,4,1,n);tag(2,0xB002,7,n*16,50);
+ const first=join([...head,seg,...rest]);let pos=first.length;w.setUint32(58,0x030000);w.setUint32(62,first.length);extra.forEach((x,k)=>{w.setUint32(74+k*16,0);w.setUint32(78+k*16,x.length);w.setUint32(82+k*16,pos-at);pos+=x.length});
+ return join([...head,seg,...rest,...extra])}
+function cleanPng(b){const v=new DataView(b.buffer,b.byteOffset),out=[b.slice(0,8)];for(let p=8;p+12<=b.length;){const n=v.getUint32(p),t=String.fromCharCode(...b.slice(p+4,p+8));if(!/^(tEXt|zTXt|iTXt|eXIf|tIME)$/.test(t)&&(/^[A-Z]/.test(t)||/^(tRNS|gAMA|cHRM|sRGB|iCCP|cICP|mDCV|cLLI|sBIT|pHYs|bKGD|acTL|fcTL|fdAT)$/.test(t)))out.push(b.slice(p,p+12+n));p+=12+n;if(t=='IEND')break}return join(out)}
+function cleanWebp(b){const v=new DataView(b.buffer,b.byteOffset),out=[];for(let p=12;p+8<=b.length;){const n=v.getUint32(p+4,true),e=p+8+n+(n&1),t=String.fromCharCode(...b.slice(p,p+4));if(/^(VP8 |VP8L|VP8X|ALPH|ANIM|ANMF|ICCP)$/.test(t)){const c=b.slice(p,e);if(t=='VP8X')c[8]&=~12;out.push(c)}p=e}const body=join(out),h=b.slice(0,12);new DataView(h.buffer).setUint32(4,body.length+4,true);return join([h,body])}
+function clean(b){if(b[0]==255&&b[1]==0xD8)return{type:'image/jpeg',ext:'jpg',data:cleanJpeg(b)};if(txt(b,1,'PNG'))return{type:'image/png',ext:'png',data:cleanPng(b)};if(txt(b,0,'RIFF')&&txt(b,8,'WEBP'))return{type:'image/webp',ext:'webp',data:cleanWebp(b)};throw Error('type')}
+
+const $=i=>document.getElementById(i),hub=location.hostname.endsWith('.github.io'),owner=hub?location.hostname.split('.')[0]:'user-sankalpa',repo=hub?location.pathname.split('/')[1]:'rasuwa-flood';
+/* P: photos on the site. L: photos in the library (the folder on this Mac, single files, or the private "-originals" repository). */
+let key='',P=[],L=[],S={},loaded='',dirty=false,busy=false,filter='all',undoInfo=null,trees={};const branch={},FULL=900e6,BATCH=40;
+$('rn').textContent=repo;$('mk').href='https://github.com/settings/personal-access-tokens/new?'+new URLSearchParams({name:repo+' editor',description:'Lets the edit page change the photo site',target_name:owner,contents:'write',expires_in:366});
+const say=t=>$('msg').textContent=t,wait=ms=>new Promise(r=>setTimeout(r,ms)),el=(t,a={},...c)=>{const{data,...o}=a,e=Object.assign(document.createElement(t),o);if(data)Object.assign(e.dataset,data);e.append(...c.filter(x=>x!=null));return e};
+const live=()=>P.filter(p=>!p._gone),front=()=>live().filter(p=>p.feature).sort((a,b)=>a.feature-b.feature),renum=l=>l.forEach((p,i)=>p.feature=i+1);
+/* Photos already on the site whose full-size original is in the library but not uploaded yet: the next publish sends it. */
+const owed=()=>P.filter(p=>!p._gone&&!p._src&&!p.orig&&L.some(l=>l.p==p));
+const count=()=>{const a=P.filter(p=>p._src&&!p._gone).length,g=P.filter(p=>p._gone&&!p._src).length;const o=owed().length;return[a&&`${a} to add`,o&&`${o} full-size originals to upload`,g&&`${g} to delete`].filter(Boolean).join(', ')};
+const change=()=>{dirty=true;$('save').disabled=busy;$('undo').disabled=true;const c=count();say('Not published yet'+(c?': '+c+'.':'.'))};
+
+/* ---------- GitHub ---------- */
+async function api(path,opt={},tries=0){const{raw,at=repo,...o}=opt;let r;
+ try{r=await fetch(`https://api.github.com/repos/${owner}/${at}${path}`,{...o,cache:'no-store',headers:{Authorization:'Bearer '+key,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'}})}
+ catch{if(tries<6){say('The connection dropped. Trying again. Keep this page open.');await wait(4000*(tries+1));return api(path,opt,tries+1)}throw Error('No connection to GitHub.')}
+ if(r.ok)return raw?r.blob():r.json();
+ const m=(await r.json().catch(()=>({}))).message||'';
+ if((r.status==429||r.status==403&&/rate limit/i.test(m))&&tries<60){const s=+r.headers.get('retry-after')||Math.min(600,60*(tries+1));say(`GitHub asked for a pause. Continuing in ${s<90?s+' seconds':Math.round(s/60)+' minutes'}. Keep this page open.`);await wait(s*1000);return api(path,opt,tries+1)}
+ if(r.status>=500&&tries<5){await wait(3000*(tries+1));return api(path,opt,tries+1)}
+ throw Object.assign(Error(r.status==401?'GitHub did not accept this key.':r.status==403||r.status==404?`This key cannot change ${at}. It needs Contents: Read and write on that repository.`:'GitHub said: '+(m||r.status)),{status:r.status})}
+const post=(p,b,at)=>api(p,{method:'POST',body:JSON.stringify(b),at}),dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const text=async p=>{const f=await api('/contents/'+p+'?ref='+branch[repo]);return{sha:f.sha,data:JSON.parse(dec(f.content))}};
+const main=async at=>branch[at]??=(await api('',{at})).default_branch,headOf=async at=>(await api('/git/ref/heads/'+await main(at),{at})).object.sha;
+const commit=async(at,tree,message,parent)=>{const c=await post('/git/commits',{message,tree,parents:[parent]},at);await api('/git/refs/heads/'+branch[at],{method:'PATCH',body:JSON.stringify({sha:c.sha}),at});return c.sha};
+async function load(){const info=await api('');if(!info.permissions?.push)throw Error('This key can only read. It needs Contents: Read and write.');branch[repo]=info.default_branch;const a=await text('photos.json'),b=await text('site.json');P=a.data;loaded=a.sha+b.sha;S=b.data;$('t1').value=S.title;$('t2').value=S.title2;await canUndo();link();draw()}
+/* Every publish notes where the site stood before it, so it can be put back. */
+const canUndo=async()=>{undoInfo=null;try{const h=await headOf(repo),m=(await api('/git/commits/'+h)).message.match(/^(?:Update photos|Undo last publish)\n\nundo (\{.*\})/s);if(m)undoInfo=JSON.parse(m[1])}catch{}$('undo').disabled=!undoInfo||dirty};
+$('undo').onclick=async()=>{if(busy||!undoInfo)return;lock(true);say('Undoing your last publish.');try{const now={};for(const at of Object.keys(undoInfo))now[at]=await headOf(at);
+ for(const[at,sha]of Object.entries(undoInfo).sort(([a],[b])=>(a==repo)-(b==repo)))await commit(at,(await api('/git/commits/'+sha,{at})).tree.sha,'Undo last publish\n\nundo '+JSON.stringify(now),now[at]);
+ await load();say('Your last publish is undone. The live site usually updates within a few minutes. Press “Undo last publish” again to bring it back.')}catch(e){say(e.message)}lock(false);$('undo').disabled=!undoInfo};
+
+/* ---------- photo library ---------- */
+const okName=n=>/\.(jpe?g|png|webp)$/i.test(n)&&!n.startsWith('.');let other=0;
+const link=()=>{const n={},same=(a,b)=>a.toLowerCase()==b.toLowerCase();for(const l of L){const k=l.name.toLowerCase();n[k]=(n[k]||0)+1}const m={};for(const p of P){const k=(p.from||'').split('|')[0].toLowerCase();m[k]=(m[k]||0)+1}
+ for(const l of L)l.p=P.find(p=>p._src==l)||P.find(p=>{if(!p.from)return false;const[a,b]=p.from.split('|');return same(a,l.name)&&(+b==l.size||n[a.toLowerCase()]==1&&m[a.toLowerCase()]==1)})};
+const idb=f=>new Promise((r,j)=>{const o=indexedDB.open('flood-editor',1);o.onupgradeneeded=()=>o.result.createObjectStore('k');o.onerror=()=>j(o.error);o.onsuccess=()=>{const q=f(o.result.transaction('k','readwrite').objectStore('k'));q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)}});
+let handle=null;const take=(list,from)=>{L=L.filter(l=>l.from!=from).concat(list);const seen=new Set;L=[...L].sort((a,b)=>(a.from=='github')-(b.from=='github')).filter(l=>{const k=l.name+'|'+l.size;return!seen.has(k)&&seen.add(k)});link();draw()};
+async function read(h){say('Opening your folder.');const out=[];other=0;const walk=async d=>{for await(const e of d.values())if(e.kind=='directory')await walk(e);else if(okName(e.name)){const f=await e.getFile();out.push({name:e.name,size:f.size,from:'folder',get:()=>e.getFile()})}else if(!e.name.startsWith('.'))other++};
+ await walk(h);take(out,'folder');const o=owed().length;if(o){dirty=true;$('save').disabled=busy;$('undo').disabled=true}say((out.length?`${out.length} photos found in “${h.name}”.`:`There are no JPG, PNG or WebP photos in “${h.name}”.`)+(o?` ${o} of the photos on the site still need their full-size original. Press Publish to upload them.`:''))}
+$('folder').onclick=async()=>{try{if(handle&&await handle.queryPermission({mode:'read'})!='granted'){if(await handle.requestPermission({mode:'read'})=='granted')return await read(handle)}
+ if(!window.showDirectoryPicker)return $('dir').click();handle=await showDirectoryPicker({id:'photos',mode:'read'});await idb(s=>s.put(handle,'folder')).catch(()=>{});await read(handle)}catch(e){if(e.name!='AbortError')say('That folder could not be opened. '+e.message)}finally{lib()}};
+$('dir').onchange=e=>{take([...e.target.files].filter(f=>okName(f.name)).map(f=>({name:f.name,size:f.size,from:'folder',get:async()=>f})),'folder')};
+const single=fs=>{const ok=[...fs].filter(f=>okName(f.name)),bad=[...fs].filter(f=>!okName(f.name));const add=ok.map(f=>({name:f.name,size:f.size,from:'file',get:async()=>f}));L=add.concat(L);link();for(const l of add)if(!l.p)put(l);if(ok.length)change();draw();if(bad.length)say(`Only JPG, PNG and WebP photos work. Not added: ${bad.map(f=>f.name).join(', ')}.`)};
+$('files').onchange=e=>{single(e.target.files);e.target.value=''};
+addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files'))e.preventDefault()});addEventListener('drop',e=>{if(e.dataTransfer.files.length){e.preventDefault();if(!$('app').hidden&&!busy)single(e.dataTransfer.files)}});
+const lib=async()=>{const f=L.some(l=>l.from=='folder'),need=handle&&!f;$('folder').textContent=need?`Open “${handle.name}” again`:f?'Choose a different folder':'Choose photo folder';
+ $('libmsg').textContent=f?'Tick a photo to put it on the site. It uploads once, at full quality, with its location and other metadata removed.'+(other?` Not shown, because they are not JPG, PNG or WebP: ${other} ${other==1?'file':'files'}.`:''):need?'Chrome needs your OK to open the folder again. Choose “Allow on every visit” and it will not ask next time.':'Choose the folder on your computer that holds your photos. This browser remembers it. Nothing uploads until you publish.'};
+const library=async()=>{try{handle=await idb(s=>s.get('folder'))||null;if(handle&&await handle.queryPermission({mode:'read'})=='granted')await read(handle)}catch{handle=null}lib();
+ try{const at=repo+'-originals',t=await api('/git/trees/HEAD?recursive=1',{at});const l=t.tree.filter(x=>x.type=='blob'&&okName(x.path.split('/').pop())).map(x=>({name:x.path.split('/').pop(),size:x.size,from:'github',get:()=>api('/git/blobs/'+x.sha,{at,raw:true})}));if(l.length)take(l.filter(x=>!L.some(y=>y.name==x.name&&y.size==x.size)),'github')}catch{}};
+const put=l=>{const id=Math.max(0,...P.map(p=>p.id))+1;l.p={id,file:`${Date.now().toString(36)}-${id}.jpg`,w:3,h:4,from:l.name+'|'+l.size,_src:l};P.push(l.p)};
+const onSite=(it,on)=>{const p=it.p;if(on){if(p)delete p._gone;else put(it)}else if(p._src&&!p.orig){P=P.filter(x=>x!=p);it.p=undefined;renum(front())}else{p._gone=true;delete p.feature;renum(front())}change()};
+const feature=(it,on)=>{if(on){if(!it.p||it.p._gone)onSite(it,true);it.p.feature=front().length+1;it.p.fit??='fill'}else{delete it.p.feature;renum(front())}change()};
+
+/* ---------- pictures ---------- */
+const shrink=(b,max,q)=>{const k=Math.min(1,max/Math.max(b.width,b.height)),c=el('canvas',{width:Math.round(b.width*k),height:Math.round(b.height*k)}),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);return new Promise((r,j)=>c.toBlob(o=>o?r(o):j(Error('empty')),'image/jpeg',q))};
+const open=async(src,o={})=>{try{return await createImageBitmap(src,{imageOrientation:'from-image',...o})}catch{throw Error('This photo could not be opened.')}};
+/* Small copies for the wall and the front page. The original itself is never resized. */
+const prep=async p=>{if(p._thumb&&(p._full||!p.feature||p.full))return;const s=p._src||L.find(l=>l.p==p),b=await open(s?await s.get():await(await fetch(p.orig||'web/'+p.file)).blob());if(p._src&&!p._thumb){p.w=b.width;p.h=b.height;p._thumb=await shrink(b,1200,.74)}if(p.feature&&!p.full&&!p._full)p._full=await shrink(b,2400,.8);b.close()};
+let queue=[],running=0;const next=()=>{while(running<3&&queue.length){const[l,im]=queue.pop();if(!im.isConnected)continue;running++;(async()=>{try{if(!l.url){const b=await open(await l.get(),{resizeHeight:420,resizeQuality:'medium'});l.r=b.width/b.height;l.url=URL.createObjectURL(await shrink(b,420,.7));b.close()}im.src=l.url;im.onload?.()}catch{im.alt='Could not open '+l.name}running--;next()})()}};
+const eye=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){eye.unobserve(e.target);queue.push([e.target.lib,e.target]);next()}},{rootMargin:'300px'});
+const thumb=it=>{const im=el('img',{alt:it.name||'Photo '+it.p.id,decoding:'async',draggable:false}),p=it.p;if(p&&!p._src&&!(p._fresh&&it.get)){im.loading='lazy';im.onerror=()=>{im.onerror=null;if(it.get){im.lib=it;eye.observe(im)}};im.src='thumb/'+p.file}else if(it.url)im.src=it.url;else{im.lib=it;im.style.minHeight='80px';im.style.minWidth='80px';eye.observe(im)}return im};
+const itemOf=p=>L.find(l=>l.p==p)||{p};
+
+/* ---------- screen ---------- */
+let lifted=null;
+function card(p,i,n){const it=itemOf(p),im=thumb(it),box=el('div',{},im),mark=el('i'),ratio=()=>im.naturalWidth?im.naturalWidth/im.naturalHeight:p.w/p.h;
+ const d=el('div',{className:'f'}),shot=el('div',{className:'shot',draggable:true,title:'Drag to move'},box,el('b',{textContent:i+1}));
+ const frame=()=>{const h=Math.min(1,ratio()*9/16);mark.hidden=p.fit=='whole'&&i>0||h>.97;mark.style.height=h*100+'%';mark.style.top=(p.stop??.7)*(1-h)*100+'%'};im.onload=()=>frame();box.append(mark);frame();
+ shot.ondragstart=e=>{lifted=p;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(p.id));setTimeout(()=>d.classList.add('lift'))};shot.ondragend=()=>{lifted=null;d.classList.remove('lift')};
+ d.ondragover=e=>{if(lifted&&lifted!=p){e.preventDefault();d.classList.add('over')}};d.ondragleave=()=>d.classList.remove('over');d.ondrop=e=>{if(!lifted)return;e.preventDefault();const l=front(),a=l.indexOf(lifted),b=l.indexOf(p);l.splice(a,1);l.splice(b,0,lifted);lifted=null;renum(l);change();draw()};
+ const mv=k=>{const l=front();[l[i],l[i+k]]=[l[i+k],l[i]];renum(l);change();draw()},cap=el('textarea',{value:p.caption||'',placeholder:'No caption',rows:2,oninput:()=>{p.caption=cap.value;change()}});
+ const fit=el('select',{onchange:()=>{p.fit=fit.value;change();stop.hidden=p.fit=='whole';frame()}},el('option',{value:'fill',textContent:'Fill the screen'}),el('option',{value:'whole',textContent:'Show the whole photo'}));fit.value=p.fit=='whole'&&i?'whole':'fill';fit.disabled=!i;
+ const rg=el('input',{type:'range',min:0,max:100,value:Math.round((p.stop??.7)*100),oninput:()=>{p.stop=rg.value/100;change();frame()}}),stop=el('label',{hidden:p.fit=='whole'&&i>0},'Where the view stops',rg);
+ d.append(shot,el('label',{},'Caption',cap),el('label',{},i?'Layout':'Layout (the first photo always fills the screen)',fit),stop,el('div',{className:'row'},el('button',{textContent:'Earlier',disabled:!i,onclick:()=>mv(-1)}),el('button',{textContent:'Later',disabled:i==n-1,onclick:()=>mv(1)}),el('button',{textContent:'Remove',onclick:()=>{feature(it,false);draw()}})));return d}
+function cell(it){const p=it.p,on=!!p&&!p._gone,d=el('div',{className:'c'+(on?'':' off')}),nm=it.name||p.from?.split('|')[0]||'Photo '+p.id;const redo=()=>{const c=cell(it);d.replaceWith(c);drawFront();tabs()};
+ const tick=el('input',{type:'checkbox',checked:on,onchange:()=>{onSite(it,tick.checked);redo()}}),cap=on&&el('textarea',{value:p.caption||'',placeholder:'No caption',rows:1,oninput:()=>{p.caption=cap.value;change();if(p.feature)drawFront()}});if(cap)cap.setAttribute('aria-label','Caption for '+nm);
+ const pic=el('button',{className:'pic',onclick:()=>{tick.checked=!tick.checked;if(on&&!p._src)return tick.checked=true;onSite(it,tick.checked);redo()}},thumb(it));pic.setAttribute('aria-label',nm);
+ d.append(pic,el('div',{},el('small',{textContent:nm}),el('label',{},tick,p?._gone&&!p._src?'Will be deleted':'On the site'),el('button',{textContent:p?.feature?'Featured':'Feature this',onclick:()=>{feature(it,!it.p?.feature);redo()}}),cap||null));d.querySelector(':scope>div button').setAttribute('aria-pressed',!!p?.feature);return d}
+const items=()=>{const s=new Set(L.map(l=>l.p).filter(Boolean));return L.concat(P.filter(p=>!s.has(p)).map(p=>({p}))).sort((a,b)=>(a.name||a.p.from||'').localeCompare(b.name||b.p.from||'',undefined,{numeric:true}))};
+const isOn=i=>!!i.p&&!i.p._gone;
+const tabs=()=>{const I=items(),n=I.filter(isOn).length;$('filter').replaceChildren(...[['all','All',I.length],['on','On the site',n],['off','Not on the site',I.length-n]].map(([k,t,c])=>{const b=el('button',{textContent:`${t} (${c})`,onclick:()=>{filter=k;draw()}});b.setAttribute('aria-pressed',filter==k);return b}));
+ const rest=L.filter(l=>!l.p).length;$('every').hidden=!rest;$('every').textContent=`Put all ${rest} other photos on the site`};
+$('every').onclick=()=>{for(const l of L)if(!l.p)put(l);change();draw()};
+const drawFront=()=>{const f=front();$('front').replaceChildren(...f.map((p,i)=>card(p,i,f.length)))};
+function draw(){drawFront();tabs();$('grid').replaceChildren(...items().filter(i=>filter=='all'||isOn(i)==(filter=='on')).map(cell));lib()}
+for(const i of['t1','t2'])$(i).oninput=change;
+const lock=b=>{busy=b;$('app').querySelector('main').inert=b;$('save').disabled=b||!dirty;$('look').disabled=b;$('undo').disabled=b||dirty||!undoInfo};
+
+/* ---------- visitors: GoatCounter, read straight from its statistics API ---------- */
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return''}};
+const asks=async(p,q)=>{const r=await fetch(`https://${S.stats}.goatcounter.com/api/v0/stats/${p}?${new URLSearchParams(q)}`,{headers:{Authorization:'Bearer '+store('flood-stats'),'Content-Type':'application/json'}}).catch(()=>{throw Error('GoatCounter could not be reached. Check the code, and turn off any ad blocker for this page.')});
+ if(!r.ok)throw Error(r.status==401?'GoatCounter did not accept this key.':r.status==403?'This key cannot read statistics. Make a new one in GoatCounter with that permission.':'GoatCounter answered with an error ('+r.status+').');return r.json()};
+async function visitors(){const on=!!(S.stats&&store('flood-stats'));$('who').hidden=!on;$('join').hidden=on;$('mine').checked=store('skipgc')=='t';
+ if(!on){$('gc').value=S.stats||'';$('whomsg').textContent=S.stats?'Counting is on. To see the numbers in this browser, enter the key again.':'See how many people open the site, and from which countries. Counting starts once you connect a free counter. Earlier visits were not recorded.';return}
+ $('whomsg').textContent='Loading the numbers.';const now=new Date,end=new Date(Math.ceil(now/36e5)*36e5).toISOString().slice(0,19)+'Z',day=d=>{const x=new Date(now);x.setHours(0,0,0,0);x.setDate(x.getDate()-d);return x.toISOString().slice(0,19)+'Z'},all='2026-12-01T00:00:00Z';
+ try{const[a,w,d]=[await asks('total',{start:all,end}),await asks('total',{start:day(6),end}),await asks('total',{start:day(0),end})],l=(await asks('locations',{start:all,end,limit:100})).stats||[];
+  $('nums').replaceChildren(...[['So far',a.total],['Last 7 days',w.total],['Today',d.total]].map(([t,n])=>el('div',{},el('b',{textContent:n.toLocaleString()}),t)));const top=Math.max(1,...l.map(x=>x.count));
+  $('lands').replaceChildren(...l.map(x=>{const i=el('i');i.style.width=x.count/top*100+'%';return el('li',{},el('span',{textContent:x.name||'Unknown'}),el('span',{textContent:x.count.toLocaleString()}),i)}));
+  $('whomsg').textContent=a.total?'A person who comes back later can be counted again. Visitors who use an ad blocker may be missing.':'No visitors counted yet. New visits can take a minute to appear.'}
+ catch(e){$('nums').replaceChildren();$('lands').replaceChildren();$('whomsg').textContent=e.message}}
+$('join').onsubmit=e=>{e.preventDefault();const c=$('gc').value.trim().toLowerCase(),fresh=c!=S.stats;S.stats=c;store('flood-stats',$('gk').value.trim());$('gk').value='';store('skipgc','t');if(fresh)change();visitors()};
+$('again').onclick=visitors;$('leave').onclick=()=>{store('flood-stats',null);visitors()};$('mine').onchange=()=>store('skipgc',$('mine').checked?'t':null);
+
+/* ---------- preview ---------- */
+const titles=()=>({...S,title:$('t1').value.trim(),title2:$('t2').value.trim()});
+const record=p=>{const o={id:p.id,file:p.file,w:p.w,h:p.h};if(p.feature){o.feature=p.feature;o.fit=p.fit=='whole'?'whole':'fill';if(p.stop!=null||p.fit!='whole')o.stop=p.stop??.7}else if(p.stop!=null)o.stop=p.stop;if(p.caption?.trim())o.caption=p.caption.trim();for(const k of['orig','bytes','full','web','from'])if(p[k])o[k]=p[k];return o};
+$('look').onclick=async()=>{if(busy)return;lock(true);const F=front(),fresh=live().filter(p=>p._src&&!p.feature),shown=[...F.filter(p=>p._src||!p.full&&(p.orig||L.some(l=>l.p==p))),...fresh.slice(0,40)],urls={};let n=0;try{for(const p of shown){say(`Preparing the preview, ${++n} of ${shown.length}.`);await prep(p)}
+ for(const p of live())if(p._thumb||p._full){const u=urls[p.file]={};if(p._thumb){u.thumb=u.web=URL.createObjectURL(p._thumb);u.orig=URL.createObjectURL(await p._src.get())}if(p._full)u.full=URL.createObjectURL(p._full)}
+ const photos=live().filter(p=>!p._src||p._thumb).map(p=>({...record(p),full:!!(p.full||p._full)}));const fr=$('show').querySelector('iframe');
+ const hello=e=>{if(e.source==fr.contentWindow&&e.data=='ready'){removeEventListener('message',hello);fr.contentWindow.postMessage({photos,site:titles(),urls},location.origin)}};addEventListener('message',hello);$('show').hidden=false;fr.src='./?preview';$('shut').focus();
+ say('Preview only. Nothing is published yet.'+(fresh.length>40?' It shows 40 of your new photos.':''))}catch(e){say(e.message)}lock(false)};
+$('shut').onclick=()=>{$('show').hidden=true;$('show').querySelector('iframe').src='about:blank';$('look').focus()};
+for(const i of['pc','ph'])$(i).onclick=()=>{$('show').classList.toggle('phone',i=='ph');$('pc').setAttribute('aria-pressed',i=='pc');$('ph').setAttribute('aria-pressed',i=='ph')};
+
+/* ---------- publish ---------- */
+const b64=b=>new Promise((r,j)=>{const f=new FileReader;f.onload=()=>r(f.result.split(',')[1]);f.onerror=j;f.readAsDataURL(b)});
+let lastPost=0;const blob=async(b,at)=>{await wait(Math.max(0,lastPost+800-Date.now()));lastPost=Date.now();return(await post('/git/blobs',{content:await b64(b),encoding:'base64'},at)).sha};
+const split=o=>o.startsWith('../')?[o.split('/')[1],o.split('/').slice(2).join('/')]:[repo,o];
+/* GitHub publishes at most 1 GB per repository, so originals move on to the next storage repository when one is nearly full. */
+const room=size=>{const used={};for(const p of P)if(p.orig){const a=split(p.orig)[0];used[a]=(used[a]||0)+(p.bytes||5e6)}used[repo]=(used[repo]||0)+P.length*5e5;const at=[repo,...(S.stores||[])].find(a=>(used[a]||0)+size<FULL);if(!at)throw Error('The site has reached GitHub\'s 1 GB limit. It needs another storage repository before more photos can be added.');return at};
+const file=(path,sha)=>({path,mode:'100644',type:'blob',sha});
+$('save').onclick=async()=>{if(busy)return;lock(true);let screen;try{screen=await navigator.wakeLock?.request('screen')}catch{}
+ try{const a=await text('photos.json'),s=await text('site.json');if(a.sha+s.sha!=loaded)throw Error('The site was changed somewhere else since you opened this page. Reload the page, then make your changes again.');
+ const start={[repo]:await headOf(repo)},todo=[...live().filter(p=>p._src),...owed()].sort((a,b)=>(a.feature||1e9)-(b.feature||1e9)),bad=[];let n=0,note='';
+ const push=async last=>{const main=trees[repo]||=[];if(last){for(const p of P)if(p._gone&&!p._src){main.push(file('thumb/'+p.file,null));for(const k of['web','full'])if(p[k])main.push(file(k+'/'+p.file,null));if(p.orig){const[at,path]=split(p.orig);(trees[at]||=[]).push(file(path,null))}}}
+  const done=P.filter(p=>!p._src&&!(last&&p._gone)),f=done.filter(p=>p.feature).sort((a,b)=>a.feature-b.feature),list=done.map(p=>{const o=record(p);if(o.feature)o.feature=f.indexOf(p)+1;return o});S=titles();
+  main.push({path:'photos.json',mode:'100644',type:'blob',content:JSON.stringify(list,null,1)},{path:'site.json',mode:'100644',type:'blob',content:JSON.stringify(S)});say('Publishing.');
+  /* If something fails, the finished uploads stay queued here for the next try. */
+  for(const at in trees)trees[at]=[...new Map(trees[at].map(x=>[x.path,x])).values()];
+  for(const at of Object.keys(trees).sort((a,b)=>(a==repo)-(b==repo))){const h=await headOf(at);start[at]??=h;const t=await post('/git/trees',{base_tree:(await api('/git/commits/'+h,{at})).tree.sha,tree:trees[at]},at);await commit(at,t.sha,'Update photos\n\nundo '+JSON.stringify(start),h);if(at==repo){const x=q=>t.tree.find(e=>e.path==q)?.sha||'';loaded=x('photos.json')+x('site.json')}delete trees[at]}};
+ const extra=front().filter(p=>!p._src&&!p.full&&p.orig);for(const p of extra){say('Preparing a feature photo.');await prep(p);(trees[repo]||=[]).push(file('full/'+p.file,await blob(p._full)));p.full=true;delete p._full}
+ for(const p of todo){const it=p._src||L.find(l=>l.p==p);say(`Uploading photo ${++n} of ${todo.length}. Keep this page open.`);let c;
+  try{await prep(p);c=clean(new Uint8Array(await(await it.get()).arrayBuffer()));if(c.data.length>45e6)throw Error('too large')}catch(e){bad.push(p);continue}
+  let at;try{at=room(c.data.length)}catch(e){note=' '+e.message;break}const path='orig/'+p.file.replace(/jpg$/,c.ext);if(at!=repo)start[at]??=await headOf(at);
+  const o=await blob(new Blob([c.data]),at),t=p._thumb?await blob(p._thumb):null,f=p._full?await blob(p._full):null;(trees[at]||=[]).push(file(path,o));const m=trees[repo]||=[];if(t)m.push(file('thumb/'+p.file,t));if(f){m.push(file('full/'+p.file,f));p.full=true}
+  p.orig=(at==repo?'':'../'+at+'/')+path;p.bytes=c.data.length;if(p._src)p._fresh=true;for(const k of['_src','_thumb','_full'])delete p[k];if(n%BATCH==0&&n<todo.length)await push(false)}
+ await push(true);P=P.filter(p=>!p._gone&&!(p._src&&bad.includes(p)));dirty=P.some(p=>p._src);link();draw();await canUndo();
+ say('Published. The live site usually updates within a few minutes.'+(bad.length?` These could not be added: ${bad.map(p=>p.from.split('|')[0]).join(', ')}.`:'')+note)}
+ catch(e){say(e.message+' Your changes are still on this page.')}try{screen?.release()}catch{}lock(false)};
+addEventListener('beforeunload',e=>{if(dirty||busy)e.preventDefault()});
+
+/* ---------- sign in ---------- */
+const enter=async()=>{$('err').textContent='';try{await load();$('login').hidden=true;$('app').hidden=false;say('Everything is published.');visitors();library()}catch(e){$('err').textContent=e.message;if(e.status==401)try{localStorage.removeItem('flood-key')}catch{}}};
+$('login').onsubmit=async e=>{e.preventDefault();key=$('key').value.trim();await enter();if(!$('app').hidden){$('key').value='';if($('keep').checked)try{localStorage.setItem('flood-key',key)}catch{}}};
+$('out').onclick=()=>{store('flood-key',null);store('flood-stats',null);location.reload()};
+try{key=localStorage.getItem('flood-key')||''}catch{}if(key)enter();
+</script></body></html>
