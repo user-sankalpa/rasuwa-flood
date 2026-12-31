@@ -37,8 +37,6 @@
   "w": 1200,
   "h": 1600,
   "feature": 1,
-  "fit": "fill",
-  "stop": 0.64,
   "full": true,
   "web": true,
   "from": "IMG_3574.JPG|3059996"
@@ -97,7 +95,6 @@
   "w": 1200,
   "h": 1600,
   "feature": 2,
-  "fit": "whole",
   "full": true,
   "web": true,
   "from": "IMG_3643.JPG|6253112"
@@ -108,8 +105,6 @@
   "w": 1200,
   "h": 1600,
   "feature": 7,
-  "fit": "fill",
-  "stop": 0.5,
   "full": true,
   "web": true,
   "from": "IMG_3659.JPG|4706514"
@@ -144,7 +139,6 @@
   "w": 1200,
   "h": 1600,
   "feature": 6,
-  "fit": "whole",
   "full": true,
   "web": true,
   "from": "IMG_3718.JPG|3045597"
@@ -163,8 +157,6 @@
   "w": 1200,
   "h": 1600,
   "feature": 3,
-  "fit": "fill",
-  "stop": 0.42,
   "full": true,
   "web": true,
   "from": "IMG_3740.JPG|4301266"
@@ -215,8 +207,6 @@
   "w": 1200,
   "h": 1600,
   "feature": 10,
-  "fit": "fill",
-  "stop": 0.6,
   "full": true,
   "web": true,
   "from": "IMG_3770.JPG|4564139"
@@ -243,7 +233,6 @@
   "w": 1200,
   "h": 1600,
   "feature": 9,
-  "fit": "whole",
   "full": true,
   "web": true,
   "from": "IMG_3783.JPG|4860526"
@@ -270,7 +259,6 @@
   "w": 1200,
   "h": 1600,
   "feature": 4,
-  "fit": "whole",
   "full": true,
   "web": true,
   "from": "IMG_3791.JPG|5253643"
@@ -313,8 +301,6 @@
   "w": 1200,
   "h": 1600,
   "feature": 5,
-  "fit": "fill",
-  "stop": 0.68,
   "full": true,
   "web": true,
   "from": "IMG_3805.JPG|4846113"
@@ -325,8 +311,6 @@
   "w": 1200,
   "h": 1600,
   "feature": 8,
-  "fit": "fill",
-  "stop": 0.58,
   "full": true,
   "web": true,
   "from": "IMG_3815.JPG|3858336"
