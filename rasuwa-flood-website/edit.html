@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Edit the photo site</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#e4e5e2;color:#161412;font:16px/1.5 system-ui,sans-serif}
+[hidden]{display:none!important}h1{font-size:28px;margin:0}h2{font-size:21px;margin:36px 0 10px}p{max-width:68ch}
+main,#login{padding:22px max(16px,3vw) 80px;max-width:1300px;margin:auto}
+input{font:inherit;padding:9px 11px;border:1px solid #77716a;background:#fff;color:inherit;width:100%;min-height:44px}
+input[type=checkbox]{width:20px;min-height:20px;vertical-align:middle}
+button,.btn{font:inherit;min-height:44px;padding:8px 14px;border:1px solid #77716a;background:#fff;color:inherit;cursor:pointer;display:inline-flex;align-items:center}
+.main{background:#2b231b;color:#fff;border-color:#2b231b}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #8a5a2b;outline-offset:2px}
+#bar{position:sticky;top:0;z-index:2;background:#e4e5e2;border-bottom:1px solid #a9a49c;padding:10px max(16px,3vw);display:flex;flex-wrap:wrap;gap:10px;align-items:center}#msg{flex:1 1 240px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
+.card{background:#f6f6f4;padding:10px;display:grid;gap:8px;align-content:start}.card img{width:100%;height:210px;object-fit:contain;background:#d0d1cd}
+.row{display:flex;flex-wrap:wrap;gap:6px}.row button{padding:6px 10px;font-size:14px}.gone{opacity:.5}
+#drop{border:2px dashed #77716a;padding:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+#login label,.t{display:block;max-width:520px;margin:12px 0}
+</style></head><body>
+<form id="login"><h1>Edit the photo site</h1>
+<p>Paste your GitHub key for this site. It is sent only to GitHub. Never share it: anyone who has it can change the site.</p>
+<label>GitHub key<input id="key" type="password" autocomplete="off" required></label>
+<label><input id="keep" type="checkbox"> Remember the key in this browser</label>
+<button class="main">Open the editor</button><p id="err" role="alert"></p></form>
+<div id="app" hidden><div id="bar"><button class="main" id="save" disabled>Save to the live site</button><span id="msg" role="status">No changes yet.</span><a class="btn" href="./" target="_blank" rel="noopener">View site</a><button id="out">Sign out</button></div>
+<main><h2 style="margin-top:0">Title</h2><label class="t">First line<input id="t1"></label><label class="t">Second line<input id="t2"></label>
+<h2>Add photos</h2><div id="drop"><label class="btn">Choose photos<input id="files" type="file" accept="image/*" multiple hidden></label><span>or drop them here, up to 100 at a time. They are shrunk in this browser, and the location is removed before upload.</span></div>
+<h2>Front page photos, in order</h2><div class="grid" id="front"></div>
+<h2>All other photos</h2><div class="grid" id="rest"></div></main></div>
+<script type="module">
+const $=i=>document.getElementById(i),owner=location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]:'user-sankalpa',repo=location.hostname.endsWith('.github.io')?location.pathname.split('/')[1]:'rasuwa-flood';
+const base=`https://api.github.com/repos/${owner}/${repo}`;let key='',P=[],S={},loaded='',branch='main',dirty=false,busy=false;
+const say=t=>$('msg').textContent=t,wait=ms=>new Promise(r=>setTimeout(r,ms));
+const change=()=>{dirty=true;$('save').disabled=busy;say('You have unsaved changes.')};
+async function api(path,opt={},tries=0){
+ const r=await fetch(base+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+key,Accept:'application/vnd.github+json'}});
+ if(r.ok)return r.json();
+ const m=(await r.json().catch(()=>({}))).message||'';
+ if((r.status==429||r.status==403&&/rate limit/i.test(m))&&tries<8){const s=+r.headers.get('retry-after')||60;say(`GitHub asked for a pause. Continuing in ${s} seconds. Keep this page open.`);await wait(s*1000);return api(path,opt,tries+1)}
+ throw Object.assign(new Error(r.status==401?'GitHub did not accept this key.':r.status==403||r.status==404?'This key cannot change this site. It needs Contents: Read and write on the '+repo+' repository.':'GitHub said: '+(m||r.status)),{status:r.status})}
+const text=async p=>{const f=await api('/contents/'+p+'?ref='+branch);return{sha:f.sha,data:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g,'')),c=>c.charCodeAt(0))))}};
+async function load(){const info=await api('');if(!info.permissions?.push)throw Error('This key can only read. It needs Contents: Read and write.');branch=info.default_branch;const a=await text('photos.json'),b=await text('site.json');P=a.data;loaded=a.sha+b.sha;S=b.data;$('t1').value=S.title;$('t2').value=S.title2;draw()}
+const front=()=>P.filter(p=>p.feature&&!p._gone).sort((a,b)=>a.feature-b.feature),renum=l=>l.forEach((p,i)=>p.feature=i+1);
+function card(p,i,n){const d=document.createElement('div');d.className='card'+(p._gone?' gone':'');
+ const im=document.createElement('img');im.loading='lazy';im.alt='Photo '+p.id;im.src=p._url||'thumb/'+p.file;
+ const c=document.createElement('input');c.value=p.caption||'';c.placeholder='Caption';c.setAttribute('aria-label','Caption for photo '+p.id);c.oninput=()=>{p.caption=c.value;change()};
+ const row=document.createElement('div');row.className='row';const b=(t,f,off)=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.disabled=!!off;x.onclick=()=>{f();change();draw()};row.append(x)};
+ if(p._gone)b('Undo delete',()=>delete p._gone);else{
+ if(p.feature){const mv=k=>{const l=front();[l[i],l[i+k]]=[l[i+k],l[i]];renum(l)};b('Earlier',()=>mv(-1),i==0);b('Later',()=>mv(1),i==n-1);b('Take off front',()=>{delete p.feature;renum(front())})}
+ else b('Put on front',()=>{p.feature=front().length+1});
+ b('Delete',()=>{delete p.feature;p._gone=true;renum(front())})}
+ d.append(im,c,row);return d}
+function draw(){const f=front();$('front').replaceChildren(...f.map((p,i)=>card(p,i,f.length)));$('rest').replaceChildren(...P.filter(p=>!p.feature).map(p=>card(p)))}
+const shrink=(bmp,max,q)=>{const k=Math.min(1,max/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(bmp,0,0,c.width,c.height);return new Promise((r,j)=>c.toBlob(b=>b?r({b,w:c.width,h:c.height}):j(Error('empty')),'image/jpeg',q))};
+async function add(files){files=[...files];if(!files.length||busy)return;const over=files.length>100;files=files.slice(0,100);busy=true;$('save').disabled=true;const bad=[];let n=0;
+ for(const f of files){say(`Preparing photo ${++n} of ${files.length}.`);try{const bmp=await createImageBitmap(f,{imageOrientation:'from-image'}),web=await shrink(bmp,1600,.8),th=await shrink(bmp,400,.72);bmp.close();
+  P.push({id:Math.max(0,...P.map(p=>p.id))+1,file:`${Date.now().toString(36)}-${n}.jpg`,w:web.w,h:web.h,_web:web.b,_thumb:th.b,_url:URL.createObjectURL(th.b)})}catch{bad.push(f.name)}}
+ busy=false;draw();if(n>bad.length)change();
+ say(`${n-bad.length} photos added below. Press Save to put them online.`+(over?' Only the first 100 were taken.':'')+(bad.length?' Could not open: '+bad.join(', ')+'. Save these as JPEG first.':''))}
+$('files').onchange=e=>{add(e.target.files);e.target.value=''};
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();if(!$('app').hidden)add(e.dataTransfer.files)});
+const b64=b=>new Promise((r,j)=>{const f=new FileReader;f.onload=()=>r(f.result.split(',')[1]);f.onerror=j;f.readAsDataURL(b)});
+$('save').onclick=async()=>{if(busy)return;busy=true;$('save').disabled=true;$('app').querySelector('main').inert=true;try{
+ const a=await text('photos.json'),s=await text('site.json');if(a.sha+s.sha!=loaded)throw Error('The site was changed somewhere else since you opened this page. Reload the page, then make your changes again.');
+ const live=P.filter(p=>!p._gone),fresh=live.filter(p=>p._web),tree=[];let n=0;
+ for(const p of fresh){say(`Uploading photo ${++n} of ${fresh.length}. Keep this page open.`);
+  for(const[d,k]of[['web','_web'],['thumb','_thumb']]){if(!p[k+'sha']){p[k+'sha']=(await api('/git/blobs',{method:'POST',body:JSON.stringify({content:await b64(p[k]),encoding:'base64'})})).sha;await wait(800)}
+   tree.push({path:d+'/'+p.file,mode:'100644',type:'blob',sha:p[k+'sha']})}}
+ for(const p of P)if(p._gone&&!p._web)for(const d of['web','thumb'])tree.push({path:d+'/'+p.file,mode:'100644',type:'blob',sha:null});
+ const clean=live.map(p=>{const o={id:p.id,file:p.file,w:p.w,h:p.h};if(p.feature)o.feature=p.feature;if(p.caption?.trim())o.caption=p.caption.trim();return o});
+ const site={...S,title:$('t1').value.trim(),title2:$('t2').value.trim()};
+ tree.push({path:'photos.json',mode:'100644',type:'blob',content:JSON.stringify(clean,null,1)},{path:'site.json',mode:'100644',type:'blob',content:JSON.stringify(site)});
+ say('Saving.');const head=(await api('/git/ref/heads/'+branch)).object.sha,bt=(await api('/git/commits/'+head)).tree.sha;
+ const t=await api('/git/trees',{method:'POST',body:JSON.stringify({base_tree:bt,tree})});
+ const c=await api('/git/commits',{method:'POST',body:JSON.stringify({message:'Update photos',tree:t.sha,parents:[head]})});
+ await api('/git/refs/heads/'+branch,{method:'PATCH',body:JSON.stringify({sha:c.sha})});
+ const sha=x=>t.tree.find(e=>e.path==x)?.sha||'';loaded=sha('photos.json')+sha('site.json');S=site;
+ P=live;for(const p of P)for(const k of['_web','_thumb','_websha','_thumbsha'])delete p[k];
+ dirty=false;draw();say('Saved. The live site usually updates within a few minutes.')}catch(e){say(e.message+' Nothing was lost on this page.');$('save').disabled=false}
+ busy=false;$('app').querySelector('main').inert=false};
+for(const i of['t1','t2'])$(i).oninput=change;
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+const enter=async()=>{$('err').textContent='';try{await load();$('login').hidden=true;$('app').hidden=false}catch(e){$('err').textContent=e.message;if(e.status==401)try{localStorage.removeItem('flood-key')}catch{}}};
+$('login').onsubmit=async e=>{e.preventDefault();key=$('key').value.trim();await enter();if(!$('app').hidden){$('key').value='';if($('keep').checked)try{localStorage.setItem('flood-key',key)}catch{}}};
+$('out').onclick=()=>{try{localStorage.removeItem('flood-key')}catch{}location.reload()};
+try{key=localStorage.getItem('flood-key')||''}catch{}if(key)enter();
+</script></body></html>

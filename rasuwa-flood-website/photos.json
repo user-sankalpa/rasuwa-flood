@@ -1,0 +1,268 @@
+[
+{
+"id": 1,
+"file": "001.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 2,
+"file": "002.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 3,
+"file": "003.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 4,
+"file": "004.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 5,
+"file": "005.jpg",
+"w": 1200,
+"h": 1600,
+"feature": 1,
+"caption": "Two houses lie tilted in the mud."
+},
+{
+"id": 6,
+"file": "006.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 7,
+"file": "007.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 8,
+"file": "008.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 9,
+"file": "009.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 10,
+"file": "010.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 11,
+"file": "011.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 12,
+"file": "012.jpg",
+"w": 1200,
+"h": 1600,
+"feature": 2,
+"caption": "Steel rods hang from a broken slab."
+},
+{
+"id": 13,
+"file": "013.jpg",
+"w": 1200,
+"h": 1600,
+"feature": 7,
+"caption": "A cable crossing over the river."
+},
+{
+"id": 15,
+"file": "015.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 16,
+"file": "016.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 17,
+"file": "017.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 18,
+"file": "018.jpg",
+"w": 1200,
+"h": 1600,
+"feature": 6,
+"caption": "A power pole, bent over the valley."
+},
+{
+"id": 19,
+"file": "019.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 20,
+"file": "020.jpg",
+"w": 1200,
+"h": 1600,
+"feature": 3,
+"caption": "The ground is gone from under a brick house."
+},
+{
+"id": 21,
+"file": "021.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 22,
+"file": "022.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 23,
+"file": "023.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 24,
+"file": "024.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 25,
+"file": "025.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 26,
+"file": "026.jpg",
+"w": 1200,
+"h": 1600,
+"feature": 10,
+"caption": "Prayer flags among the boulders."
+},
+{
+"id": 27,
+"file": "027.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 28,
+"file": "028.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 29,
+"file": "029.jpg",
+"w": 1200,
+"h": 1600,
+"feature": 9,
+"caption": "A tent on the riverbed."
+},
+{
+"id": 30,
+"file": "030.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 31,
+"file": "031.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 32,
+"file": "032.jpg",
+"w": 1200,
+"h": 1600,
+"feature": 4,
+"caption": "A school bus, nose down beside the road."
+},
+{
+"id": 33,
+"file": "033.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 34,
+"file": "034.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 35,
+"file": "035.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 36,
+"file": "036.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 37,
+"file": "037.jpg",
+"w": 1200,
+"h": 1600,
+"feature": 5,
+"caption": "What is left of a building."
+},
+{
+"id": 38,
+"file": "038.jpg",
+"w": 1200,
+"h": 1600,
+"feature": 8,
+"caption": "A ruined house above the road."
+},
+{
+"id": 39,
+"file": "039.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 40,
+"file": "040.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 41,
+"file": "041.jpg",
+"w": 1200,
+"h": 1600
+},
+{
+"id": 42,
+"file": "042.jpg",
+"w": 1200,
+"h": 1600
+}
+]

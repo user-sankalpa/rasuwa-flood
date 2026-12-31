@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Rasuwa flood photos</title>
+<meta name="claude:search" content="A documentary photographer's portfolio of the Rasuwa flood. About ten uncropped photos with short captions hang on a pale grey page that slowly fills with muddy water as you scroll, then a link opens every photo as a contact sheet. Any photo opens full screen. A photo essay or photo gallery website.">
+<meta property="og:title" content="Rasuwa flood"><meta property="og:image" content="https://user-sankalpa.github.io/rasuwa-flood/web/005.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&display=swap">
+<style>
+:root{--fog:#d6d7d4;--mud:#a39380;--deep:#1c1713;--ink:#161412;--g:max(18px,3.2vw)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--fog);color-scheme:light}
+body{margin:0;color:var(--ink);font:17px/1.5 "Tiro Devanagari Hindi",Georgia,"Noto Serif Devanagari",serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+[hidden]{display:none!important}
+/* The page floods behind the photographs. The photographs are never tinted. */
+#water{position:fixed;z-index:-1;left:-5vw;right:-5vw;top:0;height:125vh;background:var(--mud);border-top:1px solid #efeade;transform:translateY(94vh) rotate(-.7deg);will-change:transform}
+header{position:absolute;z-index:1;top:0;left:0;padding:22px var(--g)}
+h1{font-size:clamp(32px,3.5vw,50px);line-height:1.08;font-weight:400;margin:0}
+h1 span{display:block}
+.go{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+figure{margin:0 0 clamp(120px,30vh,300px);display:flex;align-items:flex-end;gap:24px;padding:0 var(--g)}
+figure button{flex:none;width:min(var(--w),calc(var(--h)*var(--r)));line-height:0}
+figcaption{flex:0 1 17em;padding-bottom:2px;text-wrap:pretty}
+.pic{display:block;width:100%;height:auto;aspect-ratio:var(--r)}
+.f1{padding-right:0;flex-direction:row-reverse;min-height:100svh;align-items:flex-start}
+.f1 button{--w:70vw;--h:100svh}
+.f1 figcaption{margin-top:auto;margin-right:auto;padding-bottom:9svh}
+.left button{--w:62vw;--h:86vh}
+.right{flex-direction:row-reverse}.right button{--w:52vw;--h:78vh}.right figcaption{text-align:right}
+.small{padding-left:24vw}.small button{--w:36vw;--h:62vh}
+.wide{padding-left:0}.wide button{--w:82vw;--h:100vh}
+.end{padding:4vh var(--g) 26vh;background:linear-gradient(transparent 35%,var(--deep))}
+#more{font-size:clamp(30px,4.4vw,60px);line-height:1.1}
+.deep{background:var(--deep);color:#cfc6b9}
+#all{display:flex;flex-wrap:wrap;gap:10px;padding:0 var(--g) 80px}
+#all::after{content:"";flex:1e4 1 0}
+#all button{flex:var(--r) 1 calc(var(--r)*var(--row,150px));max-width:calc(var(--r)*var(--row,150px)*1.6);line-height:0}
+footer{padding:0 var(--g) 40px;font-size:15px}
+.ph{background:linear-gradient(var(--a),var(--b) var(--y),var(--c) var(--y),var(--d))}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#0f0d0b;color:#d9d1c5}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#stage{display:grid;place-items:center;overflow:hidden;padding:20px 20px 6px}
+#stage .pic{width:min(100%,calc((100vh - 110px)*var(--r)));max-width:1600px;animation:in .7s}
+@keyframes in{from{opacity:0}}
+.nav{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:center;padding:6px var(--g) 14px}
+.nav p{margin:0}.nav div{display:flex;gap:20px;align-items:center}.nav button{min-height:44px}
+@media(max-width:700px){
+header{position:static;padding-bottom:26px}
+figure,.right,.f1{flex-direction:column;align-items:flex-start;gap:12px;min-height:0;margin-bottom:24vh}
+.f1{padding:0}.wide{padding-left:0}.wide button{--w:94vw}.f1 button{--w:100vw;--h:100vh}.f1 figcaption{margin:0;padding:0 var(--g)}
+figcaption{flex:none}.left button{--w:88vw}.right{align-items:flex-end}.right button{--w:78vw}
+.small{padding-left:var(--g)}.small button{--w:62vw}
+#all{--row:92px;gap:6px}.nav{grid-template-columns:1fr}.nav div{justify-content:space-between}
+#stage{padding:12px 0 0}#stage .pic{width:min(100%,calc((100vh - 170px)*var(--r)))}}
+@media(prefers-reduced-motion:reduce){#stage .pic{animation:none}}
+</style></head><body>
+<div id="water" aria-hidden="true"></div>
+<header><h1><span id="t1" lang="ne">रसुवाको बाढी</span><span id="t2">Rasuwa flood</span></h1><button class="go" id="jump">All photos</button></header>
+<main><div id="features"></div>
+<div class="end"><button id="more" class="go" aria-expanded="false" aria-controls="all">View all photos</button></div>
+<div class="deep"><div id="all" hidden></div></div></main>
+<footer class="deep" id="foot"></footer>
+<dialog id="box" aria-label="Photo viewer"><div id="stage"></div><div class="nav"><p id="cap"></p><div><span id="count"></span><button id="prev">Previous</button><button id="next">Next</button><button id="close">Close</button></div></div></dialog>
+<script>{
+const $=i=>document.getElementById(i);let P=[],list=[],at=0;
+// photos.json: [{id, file, w, h, feature (order, optional), caption (optional)}]; no file = placeholder
+const hang=['f1','left','right','small','wide','right','left','small','right','wide'];
+const tones=[['#b9bdbd','#d3d2cc','#6f675b','#3f382f'],['#8f979a','#b8bab6','#7d6f5e','#54483b'],['#c9c8c2','#dedbd3','#8b7c69','#5d5042'],['#5b6265','#8b8e8b','#4a4239','#25211c'],['#a7a69f','#c4c0b6','#66594a','#3a3128']];
+const pic=(p,dir)=>{const e=document.createElement(p.file?'img':'span');e.className=p.file?'pic':'pic ph';
+ if(p.file){e.loading=dir=='web'?'eager':'lazy';e.decoding='async';e.width=p.w;e.height=p.h;e.src=dir+'/'+p.file;e.alt=p.caption||'Photo '+p.id}
+ else{const t=tones[p.id*7%5];'abcd'.split('').forEach((k,i)=>e.style.setProperty('--'+k,t[i]));e.style.setProperty('--y',38+p.id*13%30+'%')}
+ e.style.setProperty('--r',p.w/p.h);return e};
+const show=i=>{at=(i+list.length)%list.length;const p=list[at];$('stage').replaceChildren(pic(p,'web'));$('cap').textContent=p.caption||'';$('count').textContent=(at+1)+' of '+list.length;
+ const n=list[(at+1)%list.length];if(n.file)new Image().src='web/'+n.file};
+const open=(l,p)=>{list=l;show(l.indexOf(p));$('box').showModal()};
+const tile=(p,l,dir)=>{const b=document.createElement('button');b.style.setProperty('--r',p.w/p.h);b.setAttribute('aria-label','Open photo '+p.id);b.append(pic(p,dir));b.onclick=()=>open(l,p);return b};
+$('close').onclick=()=>$('box').close();$('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);
+$('box').onkeydown=e=>{if(e.key=='ArrowLeft')show(at-1);if(e.key=='ArrowRight')show(at+1)};
+let x0=0;$('stage').ontouchstart=e=>x0=e.touches[0].clientX;$('stage').ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(at+(d<0?1:-1))};
+const label=o=>{$('more').setAttribute('aria-expanded',o);$('more').textContent=o?'Show only the first '+P.filter(p=>p.feature).length:'View all '+P.length+' photos'};
+const toggle=o=>{if(o&&!$('all').childElementCount)$('all').append(...P.map(p=>tile(p,P,'thumb')));$('all').hidden=!o;label(o)};
+$('more').onclick=()=>toggle($('all').hidden);$('jump').onclick=()=>{toggle(true);$('more').scrollIntoView()};
+let due=0;const rise=()=>{due=0;const H=innerHeight,t=Math.min(1,Math.max(0,scrollY/Math.max(1,$('features').offsetHeight-H)));$('water').style.transform=`translateY(${94-104*t}vh) rotate(-.7deg)`};
+addEventListener('scroll',()=>due||(due=requestAnimationFrame(rise)),{passive:true});addEventListener('resize',rise);
+fetch('site.json',{cache:'no-cache'}).then(r=>r.json()).then(s=>{$('t1').textContent=s.title;$('t2').textContent=s.title2}).catch(()=>{});
+fetch('photos.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=d;const F=P.filter(p=>p.feature).sort((a,b)=>a.feature-b.feature);
+ F.forEach((p,i)=>{const f=document.createElement('figure');f.className=i?hang[1+(i-1)%9]:'f1';f.append(tile(p,F,'web'));if(p.caption){const c=document.createElement('figcaption');c.textContent=p.caption;f.append(c)}$('features').append(f)});
+ $('jump').textContent='All '+P.length+' photos';label(false);rise();
+ if(P.some(p=>!p.file))$('foot').textContent='Blurred horizons stand in for missing photos.';
+}).catch(()=>{$('features').textContent='The photos could not be loaded. Please reload the page.'});
+}</script></body></html>
