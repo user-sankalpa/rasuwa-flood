@@ -94,7 +94,7 @@
   "file": "012.jpg",
   "w": 1200,
   "h": 1600,
-  "feature": 6,
+  "feature": 10,
   "full": true,
   "web": true,
   "from": "IMG_3643.JPG|6253112"
@@ -104,7 +104,7 @@
   "file": "013.jpg",
   "w": 1200,
   "h": 1600,
-  "feature": 5,
+  "feature": 6,
   "full": true,
   "web": true,
   "from": "IMG_3659.JPG|4706514"
@@ -138,7 +138,7 @@
   "file": "018.jpg",
   "w": 1200,
   "h": 1600,
-  "feature": 8,
+  "feature": 11,
   "full": true,
   "web": true,
   "from": "IMG_3718.JPG|3045597"
@@ -206,7 +206,7 @@
   "file": "026.jpg",
   "w": 1200,
   "h": 1600,
-  "feature": 10,
+  "feature": 8,
   "full": true,
   "web": true,
   "from": "IMG_3770.JPG|4564139"
@@ -268,6 +268,7 @@
   "file": "033.jpg",
   "w": 1200,
   "h": 1600,
+  "feature": 4,
   "web": true,
   "from": "IMG_3792.JPG|5604066"
  },
@@ -300,7 +301,7 @@
   "file": "037.jpg",
   "w": 1200,
   "h": 1600,
-  "feature": 4,
+  "feature": 5,
   "full": true,
   "web": true,
   "from": "IMG_3805.JPG|4846113"
