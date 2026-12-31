@@ -1,0 +1,23 @@
+name: Move new site into place
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/move.yml']
+permissions:
+  contents: write
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          find . -name .DS_Store -not -path './.git/*' -delete
+          test "$(find rasuwa-flood-new-site -type f | wc -l)" = 54
+          cp -r rasuwa-flood-new-site/. .
+          rm -r rasuwa-flood-new-site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Move new site to the top folder"
+          git push
