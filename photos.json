@@ -1387,6 +1387,8 @@
   "file": "mybjx1a8-122.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a8-122.webp",
+  "tone": "#888680",
   "orig": "orig/mybjx1a8-122.jpg",
   "bytes": 3617883,
   "from": "IMG_3644.JPG|3652394"
@@ -1396,6 +1398,8 @@
   "file": "mybjx1a8-123.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-123.webp",
+  "tone": "#5c5852",
   "orig": "orig/mybjx1a8-123.jpg",
   "bytes": 7297751,
   "from": "IMG_3678.JPG|7334197"
@@ -1405,6 +1409,8 @@
   "file": "mybjx1a8-124.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-124.webp",
+  "tone": "#4b6071",
   "orig": "orig/mybjx1a8-124.jpg",
   "bytes": 3933883,
   "from": "IMG_3863.JPG|3962181"
@@ -1414,6 +1420,8 @@
   "file": "mybjx1a8-125.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-125.webp",
+  "tone": "#838991",
   "orig": "orig/mybjx1a8-125.jpg",
   "bytes": 7162316,
   "from": "IMG_3687.JPG|7206281"
@@ -1423,6 +1431,8 @@
   "file": "mybjx1a8-126.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-126.webp",
+  "tone": "#8b857e",
   "orig": "orig/mybjx1a8-126.jpg",
   "bytes": 3779677,
   "from": "IMG_3452.JPG|3808383"
@@ -1432,6 +1442,8 @@
   "file": "mybjx1a8-127.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a8-127.webp",
+  "tone": "#8c8c89",
   "orig": "orig/mybjx1a8-127.jpg",
   "bytes": 5005675,
   "from": "IMG_3724.JPG|5010706"
@@ -1441,6 +1453,8 @@
   "file": "mybjx1a8-128.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-128.webp",
+  "tone": "#767c83",
   "orig": "orig/mybjx1a8-128.jpg",
   "bytes": 3577633,
   "from": "IMG_3526.JPG|3602843"
@@ -1450,6 +1464,8 @@
   "file": "mybjx1a8-129.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-129.webp",
+  "tone": "#a5953d",
   "orig": "orig/mybjx1a8-129.jpg",
   "bytes": 7503934,
   "from": "IMG_3731.JPG|7540880"
@@ -1459,6 +1475,8 @@
   "file": "mybjx1a8-130.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-130.webp",
+  "tone": "#455865",
   "orig": "orig/mybjx1a8-130.jpg",
   "bytes": 4297959,
   "from": "IMG_3532.JPG|4327873"
@@ -1468,6 +1486,8 @@
   "file": "mybjx1a8-131.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-131.webp",
+  "tone": "#9ca6a6",
   "orig": "orig/mybjx1a8-131.jpg",
   "bytes": 7120196,
   "from": "IMG_3730.JPG|7158918"
@@ -1477,6 +1497,8 @@
   "file": "mybjx1a8-132.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-132.webp",
+  "tone": "#445360",
   "orig": "orig/mybjx1a8-132.jpg",
   "bytes": 2972312,
   "from": "IMG_3524.JPG|2994813"
@@ -1486,6 +1508,8 @@
   "file": "mybjx1a8-133.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-133.webp",
+  "tone": "#4a5d66",
   "orig": "orig/mybjx1a8-133.jpg",
   "bytes": 4233309,
   "from": "IMG_3527.JPG|4264226"
@@ -1495,6 +1519,8 @@
   "file": "mybjx1a8-134.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-134.webp",
+  "tone": "#7a7975",
   "orig": "orig/mybjx1a8-134.jpg",
   "bytes": 8661296,
   "from": "IMG_3693.JPG|8666693"
@@ -1504,6 +1530,8 @@
   "file": "mybjx1a8-135.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a8-135.webp",
+  "tone": "#84847e",
   "orig": "orig/mybjx1a8-135.jpg",
   "bytes": 2920899,
   "from": "IMG_3530.JPG|2952675"
@@ -1513,6 +1541,8 @@
   "file": "mybjx1a8-136.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a8-136.webp",
+  "tone": "#7a7978",
   "orig": "orig/mybjx1a8-136.jpg",
   "bytes": 5047799,
   "from": "IMG_3726.JPG|5084999"
@@ -1522,6 +1552,8 @@
   "file": "mybjx1a8-137.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-137.webp",
+  "tone": "#37312a",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a8-137.jpg",
   "bytes": 8062490,
   "from": "IMG_3691.JPG|8067855"
@@ -1531,6 +1563,8 @@
   "file": "mybjx1a8-138.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-138.webp",
+  "tone": "#4d5146",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a8-138.jpg",
   "bytes": 6913814,
   "from": "IMG_3685.JPG|6957523"
@@ -1540,6 +1574,8 @@
   "file": "mybjx1a8-139.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a8-139.webp",
+  "tone": "#8b8a84",
   "orig": "orig/mybjx1a8-139.jpg",
   "bytes": 3949492,
   "from": "IMG_3652.JPG|3984138"
@@ -1549,6 +1585,8 @@
   "file": "mybjx1a8-140.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-140.webp",
+  "tone": "#4e5f70",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a8-140.jpg",
   "bytes": 4759367,
   "from": "IMG_3861.JPG|4789079"
@@ -1558,6 +1596,8 @@
   "file": "mybjx1a8-141.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-141.webp",
+  "tone": "#605a48",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a8-141.jpg",
   "bytes": 6291835,
   "from": "IMG_3646.JPG|6329705"
@@ -1567,6 +1607,8 @@
   "file": "mybjx1a8-142.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-142.webp",
+  "tone": "#60727b",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a8-142.jpg",
   "bytes": 5026492,
   "from": "IMG_3518.JPG|5057767"
@@ -1576,6 +1618,8 @@
   "file": "mybjx1a8-143.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-143.webp",
+  "tone": "#151610",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a8-143.jpg",
   "bytes": 3990266,
   "from": "IMG_3450.JPG|4019878"
@@ -1585,6 +1629,8 @@
   "file": "mybjx1a8-144.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-144.webp",
+  "tone": "#775000",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a8-144.jpg",
   "bytes": 4114063,
   "from": "IMG_3478.JPG|4149159"
@@ -1594,6 +1640,8 @@
   "file": "mybjx1a8-145.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a8-145.webp",
+  "tone": "#857f74",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a8-145.jpg",
   "bytes": 3548794,
   "from": "IMG_3487.JPG|3589756"
@@ -1603,6 +1651,8 @@
   "file": "mybjx1a8-146.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-146.webp",
+  "tone": "#0b0f16",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a8-146.jpg",
   "bytes": 3840794,
   "from": "IMG_3445.JPG|3871409"
@@ -1612,6 +1662,8 @@
   "file": "mybjx1a8-147.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-147.webp",
+  "tone": "#15100d",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a8-147.jpg",
   "bytes": 4285405,
   "from": "IMG_3479.JPG|4319403"
@@ -1621,6 +1673,8 @@
   "file": "mybjx1a8-148.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a8-148.webp",
+  "tone": "#7c8081",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a8-148.jpg",
   "bytes": 3531721,
   "from": "IMG_3451.JPG|3559885"
@@ -1630,6 +1684,8 @@
   "file": "mybjx1a8-149.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a8-149.webp",
+  "tone": "#6c787e",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a8-149.jpg",
   "bytes": 2197049,
   "from": "IMG_3493.JPG|2219181"
@@ -1639,6 +1695,8 @@
   "file": "mybjx1a8-150.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a8-150.webp",
+  "tone": "#6d7678",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a8-150.jpg",
   "bytes": 2634690,
   "from": "IMG_3492.JPG|2664339"
@@ -1648,6 +1706,8 @@
   "file": "mybjx1a8-151.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a8-151.webp",
+  "tone": "#897e6a",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a8-151.jpg",
   "bytes": 3700115,
   "from": "IMG_3486.JPG|3738814"
@@ -1657,6 +1717,8 @@
   "file": "mybjx1a9-152.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-152.webp",
+  "tone": "#585e5f",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-152.jpg",
   "bytes": 5460001,
   "from": "IMG_3647.JPG|5493360"
@@ -1666,6 +1728,8 @@
   "file": "mybjx1a9-153.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-153.webp",
+  "tone": "#161110",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-153.jpg",
   "bytes": 3494751,
   "from": "IMG_3444.JPG|3524533"
@@ -1675,6 +1739,8 @@
   "file": "mybjx1a9-154.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-154.webp",
+  "tone": "#2a2d16",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-154.jpg",
   "bytes": 7633657,
   "from": "IMG_3653.JPG|7676421"
@@ -1684,6 +1750,8 @@
   "file": "mybjx1a9-155.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-155.webp",
+  "tone": "#8797a0",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-155.jpg",
   "bytes": 2368180,
   "from": "IMG_3860.JPG|2391259"
@@ -1693,6 +1761,8 @@
   "file": "mybjx1a9-156.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-156.webp",
+  "tone": "#6f767a",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-156.jpg",
   "bytes": 3307647,
   "from": "IMG_3690.JPG|3345451"
@@ -1702,6 +1772,8 @@
   "file": "mybjx1a9-157.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-157.webp",
+  "tone": "#727978",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-157.jpg",
   "bytes": 4174115,
   "from": "IMG_3684.JPG|4216200"
@@ -1711,6 +1783,8 @@
   "file": "mybjx1a9-158.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-158.webp",
+  "tone": "#7b7d7b",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-158.jpg",
   "bytes": 3422715,
   "from": "IMG_3727.JPG|3456072"
@@ -1720,6 +1794,8 @@
   "file": "mybjx1a9-159.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-159.webp",
+  "tone": "#949292",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-159.jpg",
   "bytes": 7777442,
   "from": "IMG_3733.JPG|7819244"
@@ -1729,6 +1805,8 @@
   "file": "mybjx1a9-160.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-160.webp",
+  "tone": "#768088",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-160.jpg",
   "bytes": 4239819,
   "from": "IMG_3848.JPG|4264896"
@@ -1738,6 +1816,8 @@
   "file": "mybjx1a9-161.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-161.webp",
+  "tone": "#4c5863",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-161.jpg",
   "bytes": 4684275,
   "from": "IMG_3531.JPG|4714625"
@@ -1747,6 +1827,8 @@
   "file": "mybjx1a9-162.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-162.webp",
+  "tone": "#3d5561",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-162.jpg",
   "bytes": 4652865,
   "from": "IMG_3525.JPG|4685077"
@@ -1756,6 +1838,8 @@
   "file": "mybjx1a9-163.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-163.webp",
+  "tone": "#595447",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-163.jpg",
   "bytes": 3689961,
   "from": "IMG_3595.JPG|3733856"
@@ -1765,6 +1849,8 @@
   "file": "mybjx1a9-164.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-164.webp",
+  "tone": "#717c7c",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-164.jpg",
   "bytes": 3215104,
   "from": "IMG_3542.JPG|3251647"
@@ -1774,6 +1860,8 @@
   "file": "mybjx1a9-165.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-165.webp",
+  "tone": "#5a5c50",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-165.jpg",
   "bytes": 6477880,
   "from": "IMG_3581.JPG|6514329"
@@ -1783,6 +1871,8 @@
   "file": "mybjx1a9-166.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-166.webp",
+  "tone": "#495a60",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-166.jpg",
   "bytes": 4452815,
   "from": "IMG_3519.JPG|4484672"
@@ -1792,6 +1882,8 @@
   "file": "mybjx1a9-167.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-167.webp",
+  "tone": "#8f989f",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-167.jpg",
   "bytes": 4077535,
   "from": "IMG_3849.JPG|4102312"
@@ -1801,6 +1893,8 @@
   "file": "mybjx1a9-168.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-168.webp",
+  "tone": "#3a3a38",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-168.jpg",
   "bytes": 4596280,
   "from": "IMG_3768.JPG|4670459"
@@ -1810,6 +1904,8 @@
   "file": "mybjx1a9-169.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-169.webp",
+  "tone": "#ffdea7",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-169.jpg",
   "bytes": 4536504,
   "from": "IMG_3797.JPG|4572429"
@@ -1819,6 +1915,8 @@
   "file": "mybjx1a9-170.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-170.webp",
+  "tone": "#f2dbaf",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-170.jpg",
   "bytes": 4753581,
   "from": "IMG_3813.JPG|4790126"
@@ -1828,6 +1926,8 @@
   "file": "mybjx1a9-171.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-171.webp",
+  "tone": "#3d352c",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-171.jpg",
   "bytes": 4103850,
   "from": "IMG_3807.JPG|4137597"
@@ -1837,6 +1937,8 @@
   "file": "mybjx1a9-172.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-172.webp",
+  "tone": "#555049",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-172.jpg",
   "bytes": 4119308,
   "from": "IMG_3378.JPG|4152287"
@@ -1846,6 +1948,8 @@
   "file": "mybjx1a9-173.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-173.webp",
+  "tone": "#848279",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-173.jpg",
   "bytes": 3006252,
   "from": "IMG_3387.JPG|3042982"
@@ -1855,6 +1959,8 @@
   "file": "mybjx1a9-174.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-174.webp",
+  "tone": "#fefdac",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-174.jpg",
   "bytes": 3600345,
   "from": "IMG_3754.JPG|3635314"
@@ -1864,6 +1970,8 @@
   "file": "mybjx1a9-175.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-175.webp",
+  "tone": "#817a6e",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-175.jpg",
   "bytes": 2985516,
   "from": "IMG_3436.JPG|3021277"
@@ -1873,6 +1981,8 @@
   "file": "mybjx1a9-176.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-176.webp",
+  "tone": "#5f5f52",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-176.jpg",
   "bytes": 3942410,
   "from": "IMG_3344.JPG|3972100"
@@ -1882,6 +1992,8 @@
   "file": "mybjx1a9-177.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-177.webp",
+  "tone": "#847f74",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-177.jpg",
   "bytes": 3219180,
   "from": "IMG_3350.JPG|3223949"
@@ -1891,6 +2003,8 @@
   "file": "mybjx1a9-178.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-178.webp",
+  "tone": "#75756d",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-178.jpg",
   "bytes": 4734377,
   "from": "IMG_3422.JPG|4770090"
@@ -1900,6 +2014,8 @@
   "file": "mybjx1a9-179.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-179.webp",
+  "tone": "#826b60",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-179.jpg",
   "bytes": 7224486,
   "from": "IMG_3556.JPG|7230157"
@@ -1909,6 +2025,8 @@
   "file": "mybjx1a9-180.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-180.webp",
+  "tone": "#4d5350",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-180.jpg",
   "bytes": 4090783,
   "from": "IMG_3345.JPG|4120565"
@@ -1918,6 +2036,8 @@
   "file": "mybjx1a9-181.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-181.webp",
+  "tone": "#7e8281",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-181.jpg",
   "bytes": 2288119,
   "from": "IMG_3437.JPG|2361173"
@@ -1927,6 +2047,8 @@
   "file": "mybjx1a9-182.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-182.webp",
+  "tone": "#7e7771",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-182.jpg",
   "bytes": 4777713,
   "from": "IMG_3423.JPG|4814805"
@@ -1936,6 +2058,8 @@
   "file": "mybjx1a9-183.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-183.webp",
+  "tone": "#91a2ab",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-183.jpg",
   "bytes": 3185810,
   "from": "IMG_3379.JPG|3213747"
@@ -1945,6 +2069,8 @@
   "file": "mybjx1a9-184.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-184.webp",
+  "tone": "#898881",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-184.jpg",
   "bytes": 2683775,
   "from": "IMG_3351.JPG|2722503"
@@ -1954,6 +2080,8 @@
   "file": "mybjx1a9-185.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-185.webp",
+  "tone": "#868579",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-185.jpg",
   "bytes": 2933876,
   "from": "IMG_3392.JPG|2967557"
@@ -1963,6 +2091,8 @@
   "file": "mybjx1a9-186.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-186.webp",
+  "tone": "#91866f",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-186.jpg",
   "bytes": 6045129,
   "from": "IMG_3635.JPG|6086830"
@@ -1972,6 +2102,8 @@
   "file": "mybjx1a9-187.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-187.webp",
+  "tone": "#645f53",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-187.jpg",
   "bytes": 6061793,
   "from": "IMG_3634.JPG|6103664"
@@ -1981,6 +2113,8 @@
   "file": "mybjx1a9-188.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-188.webp",
+  "tone": "#88867e",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-188.jpg",
   "bytes": 2614030,
   "from": "IMG_3393.JPG|2647497"
@@ -1990,6 +2124,8 @@
   "file": "mybjx1a9-189.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-189.webp",
+  "tone": "#cfc8af",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-189.jpg",
   "bytes": 4690758,
   "from": "IMG_3812.JPG|4726576"
@@ -1999,6 +2135,8 @@
   "file": "mybjx1a9-190.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-190.webp",
+  "tone": "#fcfefd",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-190.jpg",
   "bytes": 3490312,
   "from": "IMG_3755.JPG|3524672"
@@ -2008,6 +2146,8 @@
   "file": "mybjx1a9-191.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-191.webp",
+  "tone": "#9e9a93",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-191.jpg",
   "bytes": 7109550,
   "from": "IMG_3741.JPG|7153132"
@@ -2017,6 +2157,8 @@
   "file": "mybjx1a9-192.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-192.webp",
+  "tone": "#94837d",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-192.jpg",
   "bytes": 4591371,
   "from": "IMG_3769.JPG|4664984"
@@ -2026,6 +2168,8 @@
   "file": "mybjx1a9-193.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-193.webp",
+  "tone": "#4d4d4f",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-193.jpg",
   "bytes": 4657305,
   "from": "IMG_3782.JPG|4692528"
@@ -2035,6 +2179,8 @@
   "file": "mybjx1a9-194.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-194.webp",
+  "tone": "#67615a",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-194.jpg",
   "bytes": 3713231,
   "from": "IMG_3806.JPG|3748169"
@@ -2044,6 +2190,8 @@
   "file": "mybjx1a9-195.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-195.webp",
+  "tone": "#82796c",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-195.jpg",
   "bytes": 3410716,
   "from": "IMG_3557.JPG|3449156"
@@ -2053,6 +2201,8 @@
   "file": "mybjx1a9-196.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-196.webp",
+  "tone": "#677c88",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-196.jpg",
   "bytes": 4629413,
   "from": "IMG_3594.JPG|4659976"
@@ -2062,6 +2212,8 @@
   "file": "mybjx1a9-197.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-197.webp",
+  "tone": "#86847d",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-197.jpg",
   "bytes": 3025001,
   "from": "IMG_3386.JPG|3061010"
@@ -2071,6 +2223,8 @@
   "file": "mybjx1a9-198.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-198.webp",
+  "tone": "#6c7067",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-198.jpg",
   "bytes": 3935722,
   "from": "IMG_3582.JPG|3976171"
@@ -2080,6 +2234,8 @@
   "file": "mybjx1a9-199.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-199.webp",
+  "tone": "#848282",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-199.jpg",
   "bytes": 4857825,
   "from": "IMG_3569.JPG|4892721"
@@ -2089,6 +2245,8 @@
   "file": "mybjx1a9-200.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-200.webp",
+  "tone": "#c9c2b5",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-200.jpg",
   "bytes": 3395550,
   "from": "IMG_3596.JPG|3420853"
@@ -2098,6 +2256,8 @@
   "file": "mybjx1a9-201.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-201.webp",
+  "tone": "#626d76",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-201.jpg",
   "bytes": 4571640,
   "from": "IMG_3796.JPG|4609173"
@@ -2107,6 +2267,8 @@
   "file": "mybjx1a9-202.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-202.webp",
+  "tone": "#75804d",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-202.jpg",
   "bytes": 6232680,
   "from": "IMG_3555.JPG|6277835"
@@ -2116,6 +2278,8 @@
   "file": "mybjx1a9-203.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-203.webp",
+  "tone": "#bb966c",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-203.jpg",
   "bytes": 4639158,
   "from": "IMG_3794.JPG|4679222"
@@ -2125,6 +2289,8 @@
   "file": "mybjx1a9-204.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-204.webp",
+  "tone": "#7c7b73",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-204.jpg",
   "bytes": 1467621,
   "from": "IMG_3757.JPG|1493533"
@@ -2134,6 +2300,8 @@
   "file": "mybjx1a9-205.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-205.webp",
+  "tone": "#6e7d83",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-205.jpg",
   "bytes": 1712419,
   "from": "IMG_3743.JPG|1732532"
@@ -2143,6 +2311,8 @@
   "file": "mybjx1a9-206.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-206.webp",
+  "tone": "#848e94",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-206.jpg",
   "bytes": 1606258,
   "from": "IMG_3780.JPG|1628659"
@@ -2152,6 +2322,8 @@
   "file": "mybjx1a9-207.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-207.webp",
+  "tone": "#7f7d74",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-207.jpg",
   "bytes": 3130587,
   "from": "IMG_3838.JPG|3166664"
@@ -2161,6 +2333,8 @@
   "file": "mybjx1a9-208.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-208.webp",
+  "tone": "#22241f",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-208.jpg",
   "bytes": 4392194,
   "from": "IMG_3810.JPG|4428139"
@@ -2170,6 +2344,8 @@
   "file": "mybjx1a9-209.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-209.webp",
+  "tone": "#87867f",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-209.jpg",
   "bytes": 3264235,
   "from": "IMG_3409.JPG|3295731"
@@ -2179,6 +2355,8 @@
   "file": "mybjx1a9-210.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-210.webp",
+  "tone": "#c3bcac",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-210.jpg",
   "bytes": 4439807,
   "from": "IMG_3384.JPG|4471949"
@@ -2188,6 +2366,8 @@
   "file": "mybjx1a9-211.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-211.webp",
+  "tone": "#84827c",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-211.jpg",
   "bytes": 4612748,
   "from": "IMG_3637.JPG|4651627"
@@ -2197,6 +2377,8 @@
   "file": "mybjx1a9-212.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-212.webp",
+  "tone": "#768080",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-212.jpg",
   "bytes": 3091709,
   "from": "IMG_3541.JPG|3127670"
@@ -2206,6 +2388,8 @@
   "file": "mybjx1a9-213.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-213.webp",
+  "tone": "#888378",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-213.jpg",
   "bytes": 2651208,
   "from": "IMG_3347.JPG|2686069"
@@ -2215,6 +2399,8 @@
   "file": "mybjx1a9-214.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-214.webp",
+  "tone": "#817a6f",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-214.jpg",
   "bytes": 2893003,
   "from": "IMG_3435.JPG|2928728"
@@ -2224,6 +2410,8 @@
   "file": "mybjx1a9-215.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-215.webp",
+  "tone": "#9fa19f",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-215.jpg",
   "bytes": 1628210,
   "from": "IMG_3352.JPG|1651128"
@@ -2233,6 +2421,8 @@
   "file": "mybjx1a9-216.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-216.webp",
+  "tone": "#d3cfc7",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-216.jpg",
   "bytes": 3672788,
   "from": "IMG_3420.JPG|3701784"
@@ -2242,6 +2432,8 @@
   "file": "mybjx1a9-217.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-217.webp",
+  "tone": "#7e8283",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-217.jpg",
   "bytes": 2379922,
   "from": "IMG_3408.JPG|2407359"
@@ -2251,6 +2443,8 @@
   "file": "mybjx1a9-218.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-218.webp",
+  "tone": "#88867f",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-218.jpg",
   "bytes": 2553761,
   "from": "IMG_3346.JPG|2584451"
@@ -2260,6 +2454,8 @@
   "file": "mybjx1a9-219.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-219.webp",
+  "tone": "#9f968a",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-219.jpg",
   "bytes": 5054928,
   "from": "IMG_3390.JPG|5090407"
@@ -2269,6 +2465,8 @@
   "file": "mybjx1a9-220.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-220.webp",
+  "tone": "#9b9b99",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-220.jpg",
   "bytes": 1800618,
   "from": "IMG_3353.JPG|1826238"
@@ -2278,6 +2476,8 @@
   "file": "mybjx1a9-221.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-221.webp",
+  "tone": "#8a867d",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-221.jpg",
   "bytes": 4961803,
   "from": "IMG_3636.JPG|5002970"
@@ -2287,6 +2487,8 @@
   "file": "mybjx1a9-222.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-222.webp",
+  "tone": "#827b71",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-222.jpg",
   "bytes": 2976175,
   "from": "IMG_3434.JPG|3012474"
@@ -2296,6 +2498,8 @@
   "file": "mybjx1a9-223.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-223.webp",
+  "tone": "#8a857c",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-223.jpg",
   "bytes": 2868015,
   "from": "IMG_3385.JPG|2905524"
@@ -2305,6 +2509,8 @@
   "file": "mybjx1a9-224.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-224.webp",
+  "tone": "#857b6c",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-224.jpg",
   "bytes": 3430653,
   "from": "IMG_3839.JPG|3467751"
@@ -2314,6 +2520,8 @@
   "file": "mybjx1a9-225.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-225.webp",
+  "tone": "#7f807d",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-225.jpg",
   "bytes": 2318336,
   "from": "IMG_3391.JPG|2347091"
@@ -2323,6 +2531,8 @@
   "file": "mybjx1a9-226.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-226.webp",
+  "tone": "#0f1111",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-226.jpg",
   "bytes": 4623825,
   "from": "IMG_3811.JPG|4660964"
@@ -2332,6 +2542,8 @@
   "file": "mybjx1a9-227.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-227.webp",
+  "tone": "#6a757e",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-227.jpg",
   "bytes": 2801241,
   "from": "IMG_3742.JPG|2831297"
@@ -2341,6 +2553,8 @@
   "file": "mybjx1a9-228.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-228.webp",
+  "tone": "#3e4140",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-228.jpg",
   "bytes": 4540999,
   "from": "IMG_3795.JPG|4578014"
@@ -2350,6 +2564,8 @@
   "file": "mybjx1a9-229.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-229.webp",
+  "tone": "#425b62",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-229.jpg",
   "bytes": 4443795,
   "from": "IMG_3540.JPG|4479036"
@@ -2359,6 +2575,8 @@
   "file": "mybjx1a9-230.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-230.webp",
+  "tone": "#9ba7b1",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-230.jpg",
   "bytes": 7095070,
   "from": "IMG_3593.JPG|7100487"
@@ -2368,6 +2586,8 @@
   "file": "mybjx1a9-231.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-231.webp",
+  "tone": "#7f8384",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-231.jpg",
   "bytes": 4575307,
   "from": "IMG_3597.JPG|4612557"
@@ -2377,6 +2597,8 @@
   "file": "mybjx1a9-232.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-232.webp",
+  "tone": "#6b6f68",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-232.jpg",
   "bytes": 4393547,
   "from": "IMG_3583.JPG|4433054"
@@ -2386,6 +2608,8 @@
   "file": "mybjx1a9-233.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-233.webp",
+  "tone": "#7d7b72",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-233.jpg",
   "bytes": 3565568,
   "from": "IMG_3587.JPG|3598001"
@@ -2395,6 +2619,8 @@
   "file": "mybjx1a9-234.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-234.webp",
+  "tone": "#89a8c4",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-234.jpg",
   "bytes": 6736199,
   "from": "IMG_3568.JPG|6776462"
@@ -2404,6 +2630,8 @@
   "file": "mybjx1a9-235.jpg",
   "w": 3024,
   "h": 4032,
+  "small": "small/mybjx1a9-235.webp",
+  "tone": "#738489",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-235.jpg",
   "bytes": 2947859,
   "from": "IMG_3544.JPG|2977893"
@@ -2413,6 +2641,8 @@
   "file": "mybjx1a9-236.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-236.webp",
+  "tone": "#616259",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-236.jpg",
   "bytes": 4614764,
   "from": "IMG_3785.JPG|4647922"
@@ -2422,6 +2652,8 @@
   "file": "mybjx1a9-237.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-237.webp",
+  "tone": "#7994a8",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-237.jpg",
   "bytes": 3461209,
   "from": "IMG_3554.JPG|3489704"
@@ -2431,6 +2663,8 @@
   "file": "mybjx1a9-238.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-238.webp",
+  "tone": "#817e78",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-238.jpg",
   "bytes": 5484857,
   "from": "IMG_3746.JPG|5521539"
@@ -2440,6 +2674,8 @@
   "file": "mybjx1a9-239.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-239.webp",
+  "tone": "#6d6251",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-239.jpg",
   "bytes": 4443321,
   "from": "IMG_3829.JPG|4483940"
@@ -2449,6 +2685,8 @@
   "file": "mybjx1a9-240.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-240.webp",
+  "tone": "#b4b0a9",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-240.jpg",
   "bytes": 4362537,
   "from": "IMG_3752.JPG|4398466"
@@ -2458,6 +2696,8 @@
   "file": "mybjx1a9-241.jpg",
   "w": 4284,
   "h": 5712,
+  "small": "small/mybjx1a9-241.webp",
+  "tone": "#64757d",
   "orig": "../rasuwa-flood-photos-2/orig/mybjx1a9-241.jpg",
   "bytes": 5489733,
   "from": "IMG_3550.JPG|5524392"
