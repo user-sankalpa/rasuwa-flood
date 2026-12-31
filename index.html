@@ -8,9 +8,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martel:wght@200&family=Rozha+One&display=swap">
 <style>
 /* Light: an overcast sky. Dark: the river at night. --low is the page when a photo has the light. */
-:root{--bg:#cbd0d0;--ink:#1b2022;--dim:#3e474a;--low:#a9b1b2;color-scheme:light}
-:root[data-look=dark]{--bg:#12181b;--ink:#bcc6c7;--dim:#879497;--low:#070a0b;color-scheme:dark}
-:root{--m:26px;--side:clamp(230px,20.5vw,330px);--r:.75}
+:root{--bg:#cbd0d0;--ink:#1b2022;--dim:#3e474a;--low:#bfc5c5;color-scheme:light}
+:root[data-look=dark]{--bg:#12181b;--ink:#bcc6c7;--dim:#879497;--low:#0e1417;color-scheme:dark}
+:root{--m:26px;--side:clamp(230px,20.5vw,330px);--r:.75;--h:100vh;--left:calc(var(--m)*1.5 + var(--side));
+ --pw:min(100vw - var(--left) - 2*clamp(76px,9vw,130px),(var(--h) - var(--m)*2)*var(--r));--gut:calc((100vw - var(--left) - var(--pw))/2)}
+@supports(height:100dvh){:root{--h:100dvh}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{background:var(--bg)}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);transition:background-color .7s;font:18px/1.4 "Rozha One",Georgia,serif;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}a{color:inherit}
@@ -18,33 +20,38 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 h1,p{margin:0;font-weight:400;overflow-wrap:break-word}h1{font-size:25px;line-height:1.35}
 /* The Nepali title belongs to the opening page only. */
 #t1{font:200 58px/1.5 Martel,"Noto Serif Devanagari",serif;white-space:nowrap;margin-left:-3px}
-#cap{white-space:pre-line}#words{display:grid;gap:4px}#full{justify-self:start;color:var(--dim);text-decoration:none;transition:color .25s}#full:hover{color:var(--ink)}
-#nav{display:flex;gap:9px;margin-top:10px}#nav span{color:var(--dim)}#nav button,#step button{padding:2px 0 3px;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s}#nav [aria-current]{background-size:100% 2px}
+b{font-weight:400}#cap{white-space:pre-line}#words{display:grid;gap:4px}#full{justify-self:start;color:var(--dim);text-decoration:none;transition:color .25s}#full:hover{color:var(--ink)}
+#nav{display:flex;gap:9px;margin-top:10px}#nav span{color:var(--dim)}#nav button,#shut{padding:2px 0 3px;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s}#nav [aria-current]{background-size:100% 2px}
 #look{position:absolute;right:0;bottom:5px;width:44px;height:44px;margin:-10px;display:grid;place-items:center}#look i{width:19px;height:19px;border:2px solid;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%);transition:rotate .5s}[data-look=dark] #look i{rotate:180deg}
-#step{display:flex;gap:20px;align-items:baseline;position:fixed;z-index:2;left:var(--m);top:var(--m);white-space:nowrap}#step span{font-variant-numeric:tabular-nums}#step button:disabled{visibility:hidden}
+#step{display:flex;gap:20px;align-items:baseline;position:fixed;z-index:2;left:var(--m);top:var(--m);white-space:nowrap}#num{font-variant-numeric:tabular-nums}
+/* Next and Previous fill the space beside the photo: a word resting on a long, thin arrow that reaches out when pointed at. */
+#prev,#next{position:fixed;top:var(--m);bottom:var(--m);width:var(--gut);display:grid;align-content:center;gap:2px;padding:0 24px}#prev{left:var(--left);justify-items:end;padding-left:0}#next{right:0;justify-items:start}#step button:disabled{visibility:hidden}
+#step svg{display:block;width:76px;height:20px;overflow:visible;stroke:currentColor;stroke-width:1.3;fill:none;stroke-linecap:round}#step path{transition:transform .55s cubic-bezier(.2,.7,.2,1)}.l{transform:scaleX(.68)}.a{transform:translateX(-24px)}#prev svg{scale:-1 1}
 #low{position:fixed;z-index:1;left:var(--m);bottom:var(--m);width:var(--side)}
-#view{margin-left:calc(var(--m)*1.5 + var(--side));height:100vh;height:100dvh;padding:var(--m);display:grid;place-items:center}
-#pic{display:block;width:min(100%,calc((100vh - var(--m)*2)*var(--r)));width:min(100%,calc((100dvh - var(--m)*2)*var(--r)));aspect-ratio:var(--r);-webkit-tap-highlight-color:transparent;touch-action:manipulation pinch-zoom}#pic img{display:block;width:100%;height:100%;object-fit:contain}
-#all{margin-left:calc(var(--m)*1.5 + var(--side));padding:var(--m) var(--m) var(--m) 0;display:grid;gap:14px;grid-template-columns:repeat(5,1fr)}
+#view{margin-left:var(--left);height:var(--h);padding:var(--m) 0;display:grid;place-items:center}
+#pic{display:block;width:var(--pw);aspect-ratio:var(--r);-webkit-tap-highlight-color:transparent;touch-action:manipulation pinch-zoom}#pic img{display:block;width:100%;height:100%;object-fit:contain}
+#all{margin-left:var(--left);padding:var(--m) var(--m) var(--m) 0;display:grid;gap:14px;grid-template-columns:repeat(5,1fr)}
 #all button{display:block;aspect-ratio:3/4;overflow:hidden;content-visibility:auto}#all img{display:block;width:100%;height:100%;object-fit:cover}
-/* Pointing at a photo: the page goes darker around it. In All photos, the others lose their colour and sink into the page. */
-@media(hover:hover){#nav button:hover,#step button:hover,body:has(#pic:hover) #next{background-size:100% 2px}body:has(#pic:hover),body:has(#all button:hover){background:var(--low)}
- #all img{transition:filter .55s,opacity .55s}#all:has(button:hover) button:not(:hover) img{filter:grayscale(1);opacity:.38}.grid #cap{min-height:1.4em}}
+/* Pointing at a photo: the page dims a little around it. In All photos, the others lose some colour and step back. */
+@media(hover:hover){#nav button:hover,#shut:hover{background-size:100% 2px}#step button:hover path,body:has(#pic:hover) #next path{transform:none}body:has(#pic:hover),body:has(#all button:hover){background:var(--low)}
+ #all img{transition:filter .55s,opacity .55s}#all:has(button:hover) button:not(:hover) img{filter:grayscale(.35);opacity:.72}.grid #cap{min-height:1.4em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #msg{position:fixed;left:var(--m);top:var(--m)}#msg:empty{display:none}
 @media(min-width:1900px){#all{grid-template-columns:repeat(6,1fr)}}
 @media(max-width:1150px){#all{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1100px){:root{--pw:min(100vw - var(--left) - 140px,(var(--h) - var(--m)*2)*var(--r))}#step b{display:none}#prev,#next{padding:0 14px}#step svg{width:42px}.l{transform:scaleX(.8)}.a{transform:translateX(-15px)}}
 @media(max-width:900px){#all{grid-template-columns:repeat(3,1fr);gap:10px}}
 @media(max-width:700px){:root{--m:18px}
  .photo{height:100vh;height:100svh;display:grid;grid-template:"v v" minmax(min(45svh,calc(100vw/var(--r))),calc(100vw/var(--r))) "w w" auto ". ." minmax(0,1fr) "n s" auto/auto auto}
  #low{display:contents}#view{grid-area:v;margin:0;padding:0;height:auto;position:relative}#pic{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
- .photo #words{grid-area:w;padding:10px var(--m) 0}.photo #look{position:relative;grid-area:w;align-self:end;justify-self:end;right:var(--m);bottom:0}.photo #nav{grid-area:n;margin:0;padding:10px 0 16px var(--m)}#step{grid-area:s;position:static;justify-self:end;padding:12px var(--m) 16px 0;gap:16px}#prev,#shut{display:none}
+ .photo #words{grid-area:w;padding:10px var(--m) 0}.photo #look{position:relative;grid-area:w;align-self:end;justify-self:end;right:var(--m);bottom:0}.photo #nav,#num{font-size:clamp(14px,4.2vw,18px);white-space:nowrap}.photo #nav{grid-area:n;margin:0;padding:10px 0 16px var(--m);gap:7px}#step{grid-area:s;position:static;justify-self:end;align-items:center;padding:0 calc(var(--m) - 8px) 8px 0;gap:0}#num{padding-right:8px}#prev,#next{position:static;width:auto;height:44px;padding:0 8px}#step b,#shut{display:none}#step svg{width:38px;height:20px}.l{transform:scaleX(.5)}.a{transform:translateX(-38px)}
  #t1{font-size:62px;line-height:1.45}
  .grid #low{display:flex;position:sticky;top:0;bottom:auto;left:0;width:auto;background:var(--bg);padding:12px var(--m);gap:12px;align-items:center}.grid #words{flex:1}.grid #look{position:static;order:3}.grid #cap{display:none}.grid #nav{margin:0;font-size:15px;gap:7px;white-space:nowrap}.grid h1{font-size:20px;white-space:nowrap}
  #all{margin:0;padding:4px var(--m) var(--m);gap:8px}
 }
+@media(max-width:339px){#num{display:none}}
 </style></head><body class="photo">
-<div id="step" hidden><button id="shut">Close</button><span id="num"></span><button id="next">Next</button><button id="prev">Previous</button></div>
+<div id="step" hidden><button id="shut">Close</button><span id="num"></span><button id="prev" aria-label="Previous photo"><b>Previous</b><svg viewBox="0 0 76 20" aria-hidden="true"><path class="l" d="M0 10H75"/><path class="a" d="M66 2.5c1.6 4.2 4.6 6.7 9.5 7.5-4.9.8-7.9 3.3-9.5 7.5"/></svg></button><button id="next" aria-label="Next photo"><b>Next</b><svg viewBox="0 0 76 20" aria-hidden="true"><path class="l" d="M0 10H75"/><path class="a" d="M66 2.5c1.6 4.2 4.6 6.7 9.5 7.5-4.9.8-7.9 3.3-9.5 7.5"/></svg></button></div>
 <main id="view"><button id="pic"></button></main>
 <div id="low"><div id="words"><p id="t1" lang="ne" hidden></p><h1 id="t2"></h1><p id="cap" hidden></p><a id="full" target="_blank" rel="noopener" hidden>Full size</a></div>
 <nav id="nav" hidden><button id="goF">Featured</button><span aria-hidden="true">/</span><button id="goA">All photos</button></nav><button id="look"><i></i></button></div>
@@ -88,7 +95,7 @@ look(document.documentElement.dataset.look);$('look').onclick=()=>look(document.
 const hint=e=>{if(at.v!='all')return;const c=e.type=='mouseover'?e.target.closest('#all button'):null,p=c&&G[[...$('all').children].indexOf(c)];$('cap').textContent=p?.caption||'';$('cap').hidden=!p?.caption};$('all').onmouseover=$('all').onmouseleave=hint;
 history.scrollRestoration='manual';addEventListener('popstate',()=>{if(!draft)show(read())});addEventListener('resize',fitTitle);document.fonts.ready.then(fitTitle);
 const boot=(photos,site,id)=>{P=photos;S=site;built=false;F=P.filter(p=>p.feature).sort((a,b)=>a.feature-b.feature);G=spread(P);$('t1').textContent=S.title;$('t2').textContent=S.title2;document.title=S.title2||S.title;
- let to=draft?at:read();if(id){const i=F.findIndex(p=>p.id==id);to=i<0?{v:'p',i:G.findIndex(p=>p.id==id)}:{v:'f',i}}if(to.v!='all'&&!(to.v=='f'?F:G)[to.i])to={v:F.length?'f':'all',i:0};show(to);document.fonts.ready.then(fitTitle)};
+ let to=draft?at:read();if(id){const i=F.findIndex(p=>p.id==id);to=i<0?{v:'p',i:G.findIndex(p=>p.id==id)}:{v:'f',i}}if(to.v!='all'&&!(to.v=='f'?F:G)[to.i])to={v:F.length?'f':'all',i:0};show(to);document.fonts.load('200 58px Martel',S.title||'').then(fitTitle,()=>{})};
 if(draft){addEventListener('message',e=>{if(e.origin==location.origin&&e.source==parent&&e.data?.photos){urls=e.data.urls;if(e.data.look)look(e.data.look);boot(e.data.photos,e.data.site,e.data.id)}});parent.postMessage('ready',location.origin)}
 else Promise.all([fetch('photos.json',{cache:'no-cache'}).then(r=>r.json()),fetch('site.json',{cache:'no-cache'}).then(r=>r.json())]).then(a=>{boot(...a);
  /* Anonymous visitor count (GoatCounter, no cookies), once the owner has added a code on the edit page. */
