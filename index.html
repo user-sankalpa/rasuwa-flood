@@ -62,7 +62,7 @@ b{font-weight:400}#cap{white-space:pre-line}#words{display:grid;gap:4px}#full{ju
 /* The featured gallery has fewer photos, so they are larger. */
 .pick #all{grid-template-columns:repeat(3,1fr)}
 @media(max-width:700px){:root{--m:18px}.pick #all{grid-template-columns:repeat(2,1fr)}
- .photo{height:100vh;height:100svh;display:grid;grid-template:"v v" minmax(min(45svh,calc(100vw/var(--r))),calc(100vw/var(--r))) "w w" auto ". ." minmax(0,1fr) "n s" auto/auto auto}
+ .photo{height:100vh;height:100svh;display:grid;grid-template:"v v" minmax(min(45svh,calc(100vw/var(--r))),calc(100vw/var(--r))) "w w" auto ". ." minmax(0,1fr) "n s" auto/max-content minmax(0,1fr)}
  #low{display:contents}#view{grid-area:v;margin:0;padding:0;height:auto;position:relative}#pic{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
  .photo #words{grid-area:w;padding:10px var(--m) 0}.photo #look{position:relative;grid-area:w;align-self:end;justify-self:end;right:var(--m);bottom:0}.photo #nav,#num{font-size:clamp(14px,4.2vw,17px);white-space:nowrap}.photo #nav{grid-area:n;margin:0;padding:10px 0 16px var(--m);gap:7px}#step{display:contents}#num{grid-area:w;align-self:end;justify-self:end;margin-right:calc(var(--m) + 76px);line-height:24px}#shut{grid-area:w;align-self:end;justify-self:end;z-index:1;margin:-10px calc(var(--m) + 28px) -10px 0}#step #shut svg{width:18px;height:18px}#prev,#next{position:static;grid-area:s;justify-self:end;align-self:end;width:auto;height:44px;padding:0 8px;margin:0 calc(var(--m) - 8px) 8px 0}#prev{margin-right:calc(var(--m) + 46px)}#step b{display:none}#step svg{width:38px;height:20px}.l{transform:scaleX(.5)}.a{transform:translateX(-38px)}
  #t1{font-size:62px;line-height:1.45}
