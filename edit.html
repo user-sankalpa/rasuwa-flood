@@ -196,7 +196,9 @@ const record=p=>{const o={id:p.id,file:p.file,w:p.w,h:p.h};if(p.feature)o.featur
 /* Photos that are not live yet are shown from this computer. */
 const ready=async p=>{if(p._src)await prep(p);const l=L.find(l=>l.p==p);if(l&&(p._src||p._fresh||!p.orig))p._ou??=URL.createObjectURL(await l.get())};
 const urls=()=>{const u={};for(const p of live())if(p._tu||p._ou||p._fu){const x=u[p.file]={};if(p._tu)x.thumb=p._tu;if(p._ou)x.orig=p._ou;if(p._fu)x.full=p._fu}return u};let shade='dark';
-const feed=(f,id,view)=>{f._go=()=>f.contentWindow.postMessage({photos:live().filter(p=>!p._src||p._tu).map(record),site:titles(),urls:urls(),id,view,look:shade},location.origin);if(f._ready)f._go();else if(!f.src.includes('preview'))f.src='./?preview'};
+/* The number makes the browser fetch the current preview page, not a copy it kept from before. */
+const newest='./?preview='+Date.now();
+const feed=(f,id,view)=>{f._go=()=>f.contentWindow.postMessage({photos:live().filter(p=>!p._src||p._tu).map(record),site:titles(),urls:urls(),id,view,look:shade},location.origin);if(f._ready)f._go();else if(!f.src.includes('preview'))f.src=newest};
 /* Photos dragged into a new order in the preview. Any that the preview did not show keep their places. */
 const TIP={pick:'Featured photos: drag one to move it.',all:'All photos: drag one to move it, or press Make featured.'};const moved=()=>{change();$('tip').textContent='Moved. Close the preview and press Publish to save it.'};
 const arrangeFront=o=>{const l=front(),n=o.map(id=>l.find(p=>p.id==id)).filter(Boolean);renum([...n,...l.filter(p=>!n.includes(p))]);moved();drawFront()};const arrange=o=>{const n=[...o],shown=new Set(o);S.order=S.order?[...S.order.map(id=>shown.has(id)?n.shift():id),...n]:[...n,...live().map(p=>p.id).filter(id=>!shown.has(id))];moved()};
