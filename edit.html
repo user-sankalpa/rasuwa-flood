@@ -110,7 +110,7 @@ const post=(p,b,at)=>api(p,{method:'POST',body:JSON.stringify(b),at}),dec=s=>new
 const text=async p=>{const f=await api('/contents/'+p+'?ref='+branch[repo]);return{sha:f.sha,data:JSON.parse(dec(f.content))}};
 const main=async at=>branch[at]??=(await api('',{at})).default_branch,headOf=async at=>(await api('/git/ref/heads/'+await main(at),{at})).object.sha;
 const commit=async(at,tree,message,parent)=>{const c=await post('/git/commits',{message,tree,parents:[parent]},at);await api('/git/refs/heads/'+branch[at],{method:'PATCH',body:JSON.stringify({sha:c.sha}),at});return c.sha};
-async function load(){const info=await api('');if(!info.permissions?.push)throw Error('This key can only read. It needs Contents: Read and write.');branch[repo]=info.default_branch;const a=await text('photos.json'),b=await text('site.json');P=a.data;loaded=a.sha+b.sha;S=b.data;$('t1').value=S.title;$('t2').value=S.title2;await canUndo();link();draw()}
+async function load(){const info=await api('');if(!info.permissions?.push)throw Error('This key can only read. It needs Contents: Read and write.');branch[repo]=info.default_branch;const a=await text('photos.json'),b=await text('site.json');P=a.data;loaded=a.sha+b.sha;S=b.data;$('t1').value=S.title;$('t2').value=S.title2;await canUndo();link();draw();$('save').disabled=busy||!due()}
 /* Every publish notes where the site stood before it, so it can be put back. */
 const canUndo=async()=>{undoInfo=null;try{const h=await headOf(repo),m=(await api('/git/commits/'+h)).message.match(/^(?:Update photos|Undo last publish)\n\nundo (\{.*\})/s);if(m)undoInfo=JSON.parse(m[1])}catch{}$('undo').disabled=!undoInfo||dirty};
 $('undo').onclick=async()=>{if(busy||!undoInfo)return;lock(true);say('Undoing your last publish.');try{const now={};for(const at of Object.keys(undoInfo))now[at]=await headOf(at);
@@ -124,7 +124,7 @@ const link=()=>{const n={},same=(a,b)=>a.toLowerCase()==b.toLowerCase();for(cons
 const idb=f=>new Promise((r,j)=>{const o=indexedDB.open('flood-editor',1);o.onupgradeneeded=()=>o.result.createObjectStore('k');o.onerror=()=>j(o.error);o.onsuccess=()=>{const q=f(o.result.transaction('k','readwrite').objectStore('k'));q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)}});
 let handle=null;const take=(list,from)=>{L=L.filter(l=>l.from!=from).concat(list);const seen=new Set;L=[...L].sort((a,b)=>(a.from=='github')-(b.from=='github')).filter(l=>{const k=l.name+'|'+l.size;return!seen.has(k)&&seen.add(k)});link();draw()};
 async function read(h){say('Opening your folder.');const out=[];other=0;const walk=async d=>{for await(const e of d.values())if(e.kind=='directory')await walk(e);else if(okName(e.name)){const f=await e.getFile();out.push({name:e.name,size:f.size,from:'folder',get:()=>e.getFile()})}else if(!e.name.startsWith('.'))other++};
- await walk(h);take(out,'folder');const o=owed().length;if(o){dirty=true;$('save').disabled=busy;$('undo').disabled=true}say((out.length?`${out.length} photos found in “${h.name}”.`:`There are no JPG, PNG or WebP photos in “${h.name}”.`)+(o?` ${o} ${o==1?'photo':'photos'} on the site still ${o==1?'needs its':'need their'} full-size original. Press Publish to upload ${o==1?'it':'them'}.`:''))}
+ await walk(h);take(out,'folder');const o=owed().length;if(o){dirty=true;$('save').disabled=busy;$('undo').disabled=true}say((out.length?`${out.length} photos found in “${h.name}”.`:`There are no JPG, PNG or WebP photos in “${h.name}”.`)+(o?` ${o} ${o==1?'photo':'photos'} on the site still ${o==1?'needs its':'need their'} full-size original. Press Publish to upload ${o==1?'it':'them'}.`:hint()&&' '+hint()))}
 $('folder').onclick=async()=>{try{if(handle&&await handle.queryPermission({mode:'read'})!='granted'){if(await handle.requestPermission({mode:'read'})=='granted')return await read(handle)}
  if(!window.showDirectoryPicker)return $('dir').click();handle=await showDirectoryPicker({id:'photos',mode:'read'});await idb(s=>s.put(handle,'folder')).catch(()=>{});await read(handle)}catch(e){if(e.name!='AbortError')say('That folder could not be opened. '+e.message)}finally{lib()}};
 $('dir').onchange=e=>{take([...e.target.files].filter(f=>okName(f.name)).map(f=>({name:f.name,size:f.size,from:'folder',get:async()=>f})),'folder')};
@@ -140,13 +140,17 @@ const onSite=(it,on)=>{const p=it.p;if(on){if(p)delete p._gone;else put(it)}else
 const feature=(it,on)=>{if(on){if(!it.p||it.p._gone)onSite(it,true);it.p.feature=front().length+1}else{delete it.p.feature;renum(front())}change()};
 
 /* ---------- pictures ---------- */
-const shrink=(b,max,q)=>{const k=Math.min(1,max/Math.max(b.width,b.height)),c=el('canvas',{width:Math.round(b.width*k),height:Math.round(b.height*k)}),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);return new Promise((r,j)=>c.toBlob(o=>o?r(o):j(Error('empty')),'image/jpeg',q))};
+const shrink=(b,max,q,type='image/jpeg')=>{const k=Math.min(1,max/Math.max(b.width,b.height)),c=el('canvas',{width:Math.round(b.width*k),height:Math.round(b.height*k)}),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);return new Promise((r,j)=>c.toBlob(o=>o?r(o):j(Error('empty')),type,q))};
 const open=async(src,o={})=>{try{return await createImageBitmap(src,{imageOrientation:'from-image',...o})}catch{throw Error('This photo could not be opened.')}};
+/* The gallery uses a light copy that just fills its place there, and the photo's average colour until that has loaded. */
+const lighten=async b=>{const k=Math.max(540/b.width,720/b.height),max=k*Math.max(b.width,b.height),c=el('canvas',{width:1,height:1}),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(b,0,0,1,1);const tone='#'+[...x.getImageData(0,0,1,1).data].slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join('');let o=await shrink(b,max,.62,'image/webp');if(o.type!='image/webp')o=await shrink(b,max,.74);return{o,tone}};
+const hint=()=>{const n=faint().length;return n?`Press Publish once to make the gallery load faster. It makes a light copy of ${n} ${n==1?'photo':'photos'}.`:''};
+const faint=()=>P.filter(p=>!p._gone&&!p._src&&!p.small),due=()=>dirty||faint().length>0,lightPath=(p,o)=>'small/'+p.file.replace(/jpg$/,o.type=='image/webp'?'webp':'jpg');
 /* Small copies for the wall and the front page. The original itself is never resized. */
-const prep=async p=>{if(p._thumb&&(p._full||!p.feature||p.full))return;const s=p._src||L.find(l=>l.p==p),b=await open(s?await s.get():await(await fetch(p.orig||'web/'+p.file)).blob());if(p._src&&!p._thumb){p.w=b.width;p.h=b.height;p._thumb=await shrink(b,1200,.74);p._tu=URL.createObjectURL(p._thumb)}if(p.feature&&!p.full&&!p._full){p._full=await shrink(b,2400,.8);p._fu=URL.createObjectURL(p._full)}b.close()};
+const prep=async p=>{if(p._thumb&&(p._full||!p.feature||p.full))return;const s=p._src||L.find(l=>l.p==p),b=await open(s?await s.get():await(await fetch(p.orig||'web/'+p.file)).blob());if(p._src&&!p._thumb){p.w=b.width;p.h=b.height;p._thumb=await shrink(b,1200,.74);p._tu=URL.createObjectURL(p._thumb);p._light=await lighten(b)}if(p.feature&&!p.full&&!p._full){p._full=await shrink(b,2400,.8);p._fu=URL.createObjectURL(p._full)}b.close()};
 let queue=[],running=0;const next=()=>{while(running<3&&queue.length){const[l,im]=queue.pop();if(!im.isConnected)continue;running++;(async()=>{try{if(!l.url){const b=await open(await l.get(),{resizeHeight:420,resizeQuality:'medium'});l.r=b.width/b.height;l.url=URL.createObjectURL(await shrink(b,420,.7));b.close()}im.src=l.url;im.onload?.()}catch{im.alt='Could not open '+l.name}running--;next()})()}};
 const eye=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){eye.unobserve(e.target);queue.push([e.target.lib,e.target]);next()}},{rootMargin:'300px'});
-const thumb=it=>{const im=el('img',{alt:it.name||'Photo '+it.p.id,decoding:'async',draggable:false}),p=it.p;if(p&&!p._src&&!(p._fresh&&it.get)){im.loading='lazy';im.onerror=()=>{im.onerror=null;if(it.get){im.lib=it;eye.observe(im)}};im.src='thumb/'+p.file}else if(it.url)im.src=it.url;else{im.lib=it;im.style.minHeight='80px';im.style.minWidth='80px';eye.observe(im)}return im};
+const thumb=it=>{const im=el('img',{alt:it.name||'Photo '+it.p.id,decoding:'async',draggable:false}),p=it.p;if(p&&!p._src&&!(p._fresh&&it.get)){im.loading='lazy';const from=[p.small,'thumb/'+p.file].filter(Boolean);im.onerror=()=>{if(from.length)return im.src=from.shift();im.onerror=null;if(it.get){im.lib=it;eye.observe(im)}};im.src=from.shift()}else if(it.url)im.src=it.url;else{im.lib=it;im.style.minHeight='80px';im.style.minWidth='80px';eye.observe(im)}return im};
 const itemOf=p=>L.find(l=>l.p==p)||{p};
 
 /* ---------- screen ---------- */
@@ -167,7 +171,7 @@ $('every').onclick=()=>{for(const l of L)if(!l.p)put(l);change();draw()};
 const drawFront=()=>{const f=front();$('front').replaceChildren(...f.map(card))};
 function draw(){drawFront();tabs();$('grid').replaceChildren(...items().filter(i=>filter=='all'||isOn(i)==(filter=='on')).map(cell));lib()}
 for(const i of['t1','t2'])$(i).oninput=change;
-const lock=b=>{busy=b;$('app').querySelector('main').inert=b;$('save').disabled=b||!dirty;$('look').disabled=b;$('undo').disabled=b||dirty||!undoInfo};
+const lock=b=>{busy=b;$('app').querySelector('main').inert=b;$('save').disabled=b||!due();$('look').disabled=b;$('undo').disabled=b||dirty||!undoInfo};
 
 /* ---------- visitors: GoatCounter, read straight from its statistics API ---------- */
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return''}};
@@ -186,7 +190,7 @@ $('again').onclick=visitors;$('leave').onclick=()=>{store('flood-stats',null);vi
 
 /* ---------- preview ---------- */
 const titles=()=>({...S,...(S.order?{order:S.order.filter(id=>live().some(p=>p.id==id))}:{}),title:$('t1').value.trim(),title2:$('t2').value.trim()});
-const record=p=>{const o={id:p.id,file:p.file,w:p.w,h:p.h};if(p.feature)o.feature=p.feature;if(p.caption?.trim())o.caption=p.caption.trim();for(const k of['crop','orig','bytes','full','web','from'])if(p[k])o[k]=p[k];return o};
+const record=p=>{const o={id:p.id,file:p.file,w:p.w,h:p.h};if(p.feature)o.feature=p.feature;if(p.caption?.trim())o.caption=p.caption.trim();for(const k of['crop','small','tone','orig','bytes','full','web','from'])if(p[k])o[k]=p[k];return o};
 /* Photos that are not live yet are shown from this computer. */
 const ready=async p=>{if(p._src)await prep(p);const l=L.find(l=>l.p==p);if(l&&(p._src||p._fresh||!p.orig))p._ou??=URL.createObjectURL(await l.get())};
 const urls=()=>{const u={};for(const p of live())if(p._tu||p._ou||p._fu){const x=u[p.file]={};if(p._tu)x.thumb=p._tu;if(p._ou)x.orig=p._ou;if(p._fu)x.full=p._fu}return u};let shade='light';
@@ -226,7 +230,7 @@ const file=(path,sha)=>({path,mode:'100644',type:'blob',sha});
 $('save').onclick=async()=>{if(busy)return;lock(true);let screen;try{screen=await navigator.wakeLock?.request('screen')}catch{}
  try{const a=await text('photos.json'),s=await text('site.json');if(a.sha+s.sha!=loaded)throw Error('The site was changed somewhere else since you opened this page. Reload the page, then make your changes again.');
  const start={[repo]:await headOf(repo)},todo=[...live().filter(p=>p._src),...owed()].sort((a,b)=>(a.feature||1e9)-(b.feature||1e9)),bad=[];let n=0,note='';
- const push=async last=>{const main=trees[repo]||=[];if(last){for(const p of P)if(p._gone&&!p._src){main.push(file('thumb/'+p.file,null));for(const k of['web','full'])if(p[k])main.push(file(k+'/'+p.file,null));if(p.orig){const[at,path]=split(p.orig);(trees[at]||=[]).push(file(path,null))}}}
+ const push=async last=>{const main=trees[repo]||=[];if(last){for(const p of P)if(p._gone&&!p._src){main.push(file('thumb/'+p.file,null));for(const k of['web','full'])if(p[k])main.push(file(k+'/'+p.file,null));if(p.small)main.push(file(p.small,null));if(p.orig){const[at,path]=split(p.orig);(trees[at]||=[]).push(file(path,null))}}}
   const done=P.filter(p=>!p._src&&!(last&&p._gone)),f=done.filter(p=>p.feature).sort((a,b)=>a.feature-b.feature),list=done.map(p=>{const o=record(p);if(o.feature)o.feature=f.indexOf(p)+1;return o});S=titles();
   main.push({path:'photos.json',mode:'100644',type:'blob',content:JSON.stringify(list,null,1)},{path:'site.json',mode:'100644',type:'blob',content:JSON.stringify(S)});say('Publishing.');
   /* If something fails, the finished uploads stay queued here for the next try. */
@@ -236,15 +240,18 @@ $('save').onclick=async()=>{if(busy)return;lock(true);let screen;try{screen=awai
  for(const p of todo){const it=p._src||L.find(l=>l.p==p);say(`Uploading photo ${++n} of ${todo.length}. Keep this page open.`);let c;
   try{await prep(p);c=clean(new Uint8Array(await(await it.get()).arrayBuffer()));if(c.data.length>45e6)throw Error('too large')}catch(e){bad.push(p);continue}
   let at;try{at=room(c.data.length)}catch(e){note=' '+e.message;break}const path='orig/'+p.file.replace(/jpg$/,c.ext);if(at!=repo)start[at]??=await headOf(at);
-  const o=await blob(new Blob([c.data]),at),t=p._thumb?await blob(p._thumb):null,f=p._full?await blob(p._full):null;(trees[at]||=[]).push(file(path,o));const m=trees[repo]||=[];if(t)m.push(file('thumb/'+p.file,t));if(f){m.push(file('full/'+p.file,f));p.full=true}
-  p.orig=(at==repo?'':'../'+at+'/')+path;p.bytes=c.data.length;if(p._src)p._fresh=true;for(const k of['_src','_thumb','_full'])delete p[k];if(n%BATCH==0&&n<todo.length)await push(false)}
+  const o=await blob(new Blob([c.data]),at),t=p._thumb?await blob(p._thumb):null,f=p._full?await blob(p._full):null,s=p._light?await blob(p._light.o):null;(trees[at]||=[]).push(file(path,o));const m=trees[repo]||=[];if(t)m.push(file('thumb/'+p.file,t));if(s){p.small=lightPath(p,p._light.o);p.tone=p._light.tone;m.push(file(p.small,s))}if(f){m.push(file('full/'+p.file,f));p.full=true}
+  p.orig=(at==repo?'':'../'+at+'/')+path;p.bytes=c.data.length;if(p._src)p._fresh=true;for(const k of['_src','_thumb','_full','_light'])delete p[k];if(n%BATCH==0&&n<todo.length)await push(false)}
+ /* Photos from before the gallery had light copies get theirs now, from the folder when it is open. */
+ const pale=faint();n=0;for(const p of pale){say(`Making the gallery lighter, photo ${++n} of ${pale.length}. Keep this page open.`);const l=L.find(l=>l.p==p&&l.from!='github');let c;try{const b=await open(l?await l.get():await(await fetch('thumb/'+p.file)).blob());c=await lighten(b);b.close()}catch{continue}
+  const h=await blob(c.o);p.small=lightPath(p,c.o);p.tone=c.tone;(trees[repo]||=[]).push(file(p.small,h));if(n%120==0&&n<pale.length)await push(false)}
  await push(true);P=P.filter(p=>!p._gone&&!(p._src&&bad.includes(p)));dirty=P.some(p=>p._src);link();draw();await canUndo();
  say('Published. The live site usually updates within a few minutes.'+(bad.length?` These could not be added: ${bad.map(p=>p.from.split('|')[0]).join(', ')}.`:'')+note)}
  catch(e){say(e.message+' Your changes are still on this page.')}try{screen?.release()}catch{}lock(false)};
 addEventListener('beforeunload',e=>{if(dirty||busy)e.preventDefault()});
 
 /* ---------- sign in ---------- */
-const enter=async()=>{$('err').textContent='';try{await load();$('login').hidden=true;$('app').hidden=false;say('Everything is published.');visitors();library()}catch(e){$('err').textContent=e.message;if(e.status==401)try{localStorage.removeItem('flood-key')}catch{}}};
+const enter=async()=>{$('err').textContent='';try{await load();$('login').hidden=true;$('app').hidden=false;say(hint()||'Everything is published.');visitors();library()}catch(e){$('err').textContent=e.message;if(e.status==401)try{localStorage.removeItem('flood-key')}catch{}}};
 $('login').onsubmit=async e=>{e.preventDefault();key=$('key').value.trim();await enter();if(!$('app').hidden){$('key').value='';if($('keep').checked)try{localStorage.setItem('flood-key',key)}catch{}}};
 $('out').onclick=()=>{store('flood-key',null);store('flood-stats',null);location.reload()};
 try{key=localStorage.getItem('flood-key')||''}catch{}if(key)enter();
