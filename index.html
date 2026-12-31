@@ -1,17 +1,24 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Rasuwa flood</title>
-<meta property="og:title" content="Rasuwa flood"><meta property="og:image" content="https://user-sankalpa.github.io/rasuwa-flood/web/005.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#cbd0d0">
-<script>{let t;try{t=localStorage.getItem('flood-look')}catch{}document.documentElement.dataset.look=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}</script>
+<title>Aftermath of the flood</title>
+<meta property="og:title" content="Aftermath of the flood"><meta property="og:image" content="https://user-sankalpa.github.io/rasuwa-flood/web/005.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#12181b">
+<script>{let t;try{t=localStorage.getItem('flood-look')}catch{}document.documentElement.dataset.look=t=='light'?'light':'dark'}
+if(!/[?&]preview/.test(location.search))window.fresh=Promise.all(['photos.json','site.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()})));</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martel:wght@200&family=Rozha+One&display=swap">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/rozhaone/v17/AlZy_zVFtYP12Zncg2kRcn35fh4Dog.woff2">
 <style>
-/* Light: an overcast sky. Dark: the river at night. --low is the page when a photo has the light. */
+@font-face{font-family:"Martel";font-weight:200;font-display:swap;src:url(https://fonts.gstatic.com/s/martel/v12/PN_yRfK9oXHga0XVqekqgxzW1PrTzkMi.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF4,U+1CF7-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B0A}
+@font-face{font-family:"Martel";font-weight:200;font-display:swap;src:url(https://fonts.gstatic.com/s/martel/v12/PN_yRfK9oXHga0XVqekqjBzW1PrTzkMi.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Martel";font-weight:200;font-display:swap;src:url(https://fonts.gstatic.com/s/martel/v12/PN_yRfK9oXHga0XVqekqghzW1PrTzg.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Rozha One";font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/rozhaone/v17/AlZy_zVFtYP12Zncg2kRc335fh4DolH3.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF4,U+1CF7-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B0A}
+@font-face{font-family:"Rozha One";font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/rozhaone/v17/AlZy_zVFtYP12Zncg2kRfH35fh4DolH3.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Rozha One";font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/rozhaone/v17/AlZy_zVFtYP12Zncg2kRcn35fh4Dog.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Dark, the river at night, unless the visitor chooses light, an overcast sky. --low is the page when a photo has the light. */
 :root{--bg:#cbd0d0;--ink:#1b2022;--dim:#3e474a;--low:#bfc5c5;color-scheme:light}
 :root[data-look=dark]{--bg:#12181b;--ink:#bcc6c7;--dim:#879497;--low:#0e1417;color-scheme:dark}
 :root{--m:26px;--side:clamp(248px,20.5vw,330px);--r:.75;--h:100vh;--left:calc(var(--m)*1.5 + var(--side));
- --pw:min(100vw - var(--left) - 2*clamp(76px,9vw,130px),(var(--h) - var(--m)*2)*var(--r));--gut:calc((100vw - var(--left) - var(--pw))/2)}
+ --pw:min(100vw - var(--left) - 2*clamp(76px,9vw,130px),var(--h)*var(--r));--gut:calc((100vw - var(--left) - var(--pw))/2)}
 @supports(height:100dvh){:root{--h:100dvh}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{background:var(--bg)}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);transition:background-color .7s;font:18px/1.4 "Rozha One",Georgia,serif;-webkit-text-size-adjust:100%}
@@ -21,19 +28,21 @@ h1,p{margin:0;font-weight:400;overflow-wrap:break-word}h1{font-size:25px;line-he
 /* The Nepali title belongs to the opening page only. */
 #t1{font:200 58px/1.5 Martel,"Noto Serif Devanagari",serif;white-space:nowrap;margin-left:-3px}
 b{font-weight:400}#cap{white-space:pre-line}#words{display:grid;gap:4px}#full{justify-self:start;color:var(--dim);text-decoration:none;transition:color .25s}#full:hover{color:var(--ink)}
-#nav{display:flex;gap:9px;margin-top:10px}#nav span{color:var(--dim)}#nav button,#shut{padding:2px 0 3px;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s}#nav [aria-current]{background-size:100% 2px}
+#nav{display:flex;gap:9px;margin-top:10px}#nav span{color:var(--dim)}#nav button{padding:2px 0 3px;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s}#nav [aria-current]{background-size:100% 2px}
 #look{position:absolute;right:0;bottom:5px;width:44px;height:44px;margin:-10px;display:grid;place-items:center}#look i{width:19px;height:19px;border:2px solid;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%);transition:rotate .5s}[data-look=dark] #look i{rotate:180deg}
-#step{display:flex;gap:20px;align-items:baseline;position:fixed;z-index:2;left:var(--m);top:var(--m);white-space:nowrap}#num{font-variant-numeric:tabular-nums}
+#step{display:flex;gap:16px;align-items:center;position:fixed;z-index:2;left:var(--m);top:var(--m);white-space:nowrap}#num{font-variant-numeric:tabular-nums}
 /* Next and Previous fill the space beside the photo: a word resting on a long, thin arrow that reaches out when pointed at. */
 #prev,#next{position:fixed;top:var(--m);bottom:var(--m);width:var(--gut);display:grid;align-content:center;gap:2px;padding:0 24px}#prev{left:var(--left);justify-items:end;padding-left:0}#next{right:0;justify-items:start}#step button:disabled{visibility:hidden}
 #step svg{display:block;width:76px;height:20px;overflow:visible;stroke:currentColor;stroke-width:1.3;fill:none;stroke-linecap:round}#step path{transition:transform .55s cubic-bezier(.2,.7,.2,1)}.l{transform:scaleX(.68)}.a{transform:translateX(-24px)}#prev svg{scale:-1 1}
+/* The gallery sign leads from a photo to the gallery it belongs to. */
+#shut{display:grid;place-items:center;width:44px;height:44px;margin:-12px}#step #shut svg,#bar #shutw svg{width:20px;height:20px;fill:currentColor;stroke:none;transition:scale .3s}
 #low{position:fixed;z-index:1;left:var(--m);bottom:var(--m);width:var(--side)}
-#view{margin-left:var(--left);height:var(--h);padding:var(--m) 0;display:grid;place-items:center}
-#pic{display:block;width:var(--pw);aspect-ratio:var(--r);-webkit-tap-highlight-color:transparent;touch-action:manipulation pinch-zoom}#pic img{display:block;width:100%;height:100%;object-fit:contain}
+#view{margin-left:var(--left);height:var(--h);display:grid;place-items:center}
+#pic{display:block;position:relative;width:var(--pw);aspect-ratio:var(--r);-webkit-tap-highlight-color:transparent;touch-action:manipulation pinch-zoom}#pic img{display:block;width:100%;height:100%;object-fit:contain}#pic img+img{position:absolute;inset:0}
 #all{margin-left:var(--left);padding:var(--m) var(--m) var(--m) 0;display:grid;gap:14px;grid-template-columns:repeat(5,1fr)}
 #all button{display:block;aspect-ratio:3/4;overflow:hidden;content-visibility:auto;background:var(--low)}#all img{display:block;width:100%;height:100%;object-fit:cover}#all button:not(.ok) img{opacity:0!important}
 /* Pointing at a photo: the page dims a little around it. In All photos, the others lose some colour and step back. */
-@media(hover:hover){#nav button:hover,#shut:hover{background-size:100% 2px}#step button:hover path{transform:none}body:has(#pic:hover),body:has(#all button:hover){background:var(--low)}
+@media(hover:hover){#nav button:hover{background-size:100% 2px}#shut:hover svg{scale:1.18}#step button:hover path{transform:none}body:has(#pic:hover),body:has(#all button:hover){background:var(--low)}
  #all img{transition:filter .55s,opacity .55s}#all:has(button:hover) button:not(:hover) img{filter:grayscale(.35);opacity:.72}.grid #cap{min-height:1.4em}}
 [data-sort] #all button{cursor:grab}#all .held{opacity:.2}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -45,7 +54,7 @@ b{font-weight:400}#cap{white-space:pre-line}#words{display:grid;gap:4px}#full{ju
 @media(min-width:1900px){#all{grid-template-columns:repeat(6,1fr)}}
 @media(max-width:1300px){#nav{font-size:15px;gap:6px}}
 @media(max-width:1150px){#all{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:1100px){:root{--pw:min(100vw - var(--left) - 140px,(var(--h) - var(--m)*2)*var(--r))}#step b{display:none}#prev,#next{padding:0 14px}#step svg{width:42px}.l{transform:scaleX(.8)}.a{transform:translateX(-15px)}}
+@media(max-width:1100px){:root{--pw:min(100vw - var(--left) - 140px,var(--h)*var(--r))}#step b{display:none}#prev,#next{padding:0 14px}#step svg{width:42px}.l{transform:scaleX(.8)}.a{transform:translateX(-15px)}}
 @media(max-width:900px){#all{grid-template-columns:repeat(3,1fr);gap:10px}}
 /* About: the owner's own words. */
 #note{margin-left:var(--left);min-height:var(--h);padding:var(--m) calc(var(--m)*2) var(--m) 0;display:grid;align-content:center;gap:.9em;font-size:clamp(26px,2.7vw,46px);line-height:1.3}#note p{max-width:22em;text-wrap:balance;white-space:pre-line}#note .by{font-size:18px;color:var(--dim)}
@@ -54,19 +63,19 @@ b{font-weight:400}#cap{white-space:pre-line}#words{display:grid;gap:4px}#full{ju
 @media(max-width:700px){:root{--m:18px}.pick #all{grid-template-columns:repeat(2,1fr)}
  .photo{height:100vh;height:100svh;display:grid;grid-template:"v v" minmax(min(45svh,calc(100vw/var(--r))),calc(100vw/var(--r))) "w w" auto ". ." minmax(0,1fr) "n s" auto/auto auto}
  #low{display:contents}#view{grid-area:v;margin:0;padding:0;height:auto;position:relative}#pic{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
- .photo #words{grid-area:w;padding:10px var(--m) 0}.photo #look{position:relative;grid-area:w;align-self:end;justify-self:end;right:var(--m);bottom:0}.photo #nav,#num{font-size:clamp(14px,4.2vw,17px);white-space:nowrap}.photo #nav{grid-area:n;margin:0;padding:10px 0 16px var(--m);gap:7px}#step{display:contents}#num{grid-area:w;align-self:end;justify-self:end;margin-right:calc(var(--m) + 38px);line-height:24px}#prev,#next{position:static;grid-area:s;justify-self:end;align-self:end;width:auto;height:44px;padding:0 8px;margin:0 calc(var(--m) - 8px) 8px 0}#prev{margin-right:calc(var(--m) + 46px)}#step b,#shut{display:none}#step svg{width:38px;height:20px}.l{transform:scaleX(.5)}.a{transform:translateX(-38px)}
+ .photo #words{grid-area:w;padding:10px var(--m) 0}.photo #look{position:relative;grid-area:w;align-self:end;justify-self:end;right:var(--m);bottom:0}.photo #nav,#num{font-size:clamp(14px,4.2vw,17px);white-space:nowrap}.photo #nav{grid-area:n;margin:0;padding:10px 0 16px var(--m);gap:7px}#step{display:contents}#num{grid-area:w;align-self:end;justify-self:end;margin-right:calc(var(--m) + 76px);line-height:24px}#shut{grid-area:w;align-self:end;justify-self:end;z-index:1;margin:-10px calc(var(--m) + 28px) -10px 0}#step #shut svg{width:18px;height:18px}#prev,#next{position:static;grid-area:s;justify-self:end;align-self:end;width:auto;height:44px;padding:0 8px;margin:0 calc(var(--m) - 8px) 8px 0}#prev{margin-right:calc(var(--m) + 46px)}#step b{display:none}#step svg{width:38px;height:20px}.l{transform:scaleX(.5)}.a{transform:translateX(-38px)}
  #t1{font-size:62px;line-height:1.45}
  .grid #low{display:flex;position:sticky;top:0;bottom:auto;left:0;width:auto;background:var(--bg);padding:12px var(--m);gap:6px 12px;align-items:center;flex-wrap:wrap}.grid #words{flex:1 1 auto;max-width:100%}.grid #look{position:static;order:3;margin-left:auto}.grid #cap{display:none}.grid #nav{margin:0;font-size:15px;gap:7px;white-space:nowrap}.grid h1{font-size:20px;line-height:1.25}
  #all{margin:0;padding:4px var(--m) var(--m);gap:8px;scroll-margin-top:100vh}#note{margin:0;min-height:0;padding:34px var(--m) 60px;font-size:27px}#all button{scroll-margin:100px 0 8px}
 }
 @media(max-width:350px){#step svg{width:30px}#prev{margin-right:calc(var(--m) + 38px)}}
 </style></head><body class="photo">
-<div id="step" hidden><button id="shut">Close</button><span id="num"></span><button id="prev" aria-label="Previous photo"><b>Previous</b><svg viewBox="0 0 76 20" aria-hidden="true"><path class="l" d="M0 10H75"/><path class="a" d="M66 2.5c1.6 4.2 4.6 6.7 9.5 7.5-4.9.8-7.9 3.3-9.5 7.5"/></svg></button><button id="next" aria-label="Next photo"><b>Next</b><svg viewBox="0 0 76 20" aria-hidden="true"><path class="l" d="M0 10H75"/><path class="a" d="M66 2.5c1.6 4.2 4.6 6.7 9.5 7.5-4.9.8-7.9 3.3-9.5 7.5"/></svg></button></div>
+<div id="step" hidden><button id="shut"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h4.6v8H1zM7.7 1h4.6v8H7.7zM14.4 1H19v8h-4.6zM1 11h4.6v8H1zM7.7 11h4.6v8H7.7zM14.4 11H19v8h-4.6z"/></svg></button><span id="num"></span><button id="prev" aria-label="Previous photo"><b>Previous</b><svg viewBox="0 0 76 20" aria-hidden="true"><path class="l" d="M0 10H75"/><path class="a" d="M66 2.5c1.6 4.2 4.6 6.7 9.5 7.5-4.9.8-7.9 3.3-9.5 7.5"/></svg></button><button id="next" aria-label="Next photo"><b>Next</b><svg viewBox="0 0 76 20" aria-hidden="true"><path class="l" d="M0 10H75"/><path class="a" d="M66 2.5c1.6 4.2 4.6 6.7 9.5 7.5-4.9.8-7.9 3.3-9.5 7.5"/></svg></button></div>
 <main id="view"><button id="pic"></button></main>
 <div id="low"><div id="words"><p id="t1" lang="ne" hidden></p><h1><button id="t2"></button></h1><p id="cap" hidden></p><a id="full" target="_blank" rel="noopener" hidden>Full size</a></div>
 <nav id="nav" hidden><button id="goF">Featured</button><span aria-hidden="true">/</span><button id="goA">All photos</button><span aria-hidden="true">/</span><button id="goN">About</button></nav><button id="look"><i></i></button></div>
 <article id="note" hidden></article><section id="all" aria-label="All photos" hidden></section>
-<div id="bar"><button id="zout" aria-label="Zoom out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10h18"/></svg></button><button id="zin" aria-label="Zoom in"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10h18M10 1v18"/></svg></button><button id="shutz">Close</button></div>
+<div id="bar"><button id="zout" aria-label="Zoom out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10h18"/></svg></button><button id="zin" aria-label="Zoom in"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10h18M10 1v18"/></svg></button><button id="shutw"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h4.6v8H1zM7.7 1h4.6v8H7.7zM14.4 1H19v8h-4.6zM1 11h4.6v8H1zM7.7 11h4.6v8H7.7zM14.4 11H19v8h-4.6z"/></svg></button><button id="shutz">Close</button></div>
 <p id="msg" role="status"></p>
 <script type="module">
 /* photos.json: [{id, file, w, h, feature (order), caption, crop ([x, y, zoom] of the small picture in All photos), small (its light copy for the gallery), tone (its average colour), blur (a tiny copy of a featured photo, shown at once), orig}]
@@ -81,34 +90,45 @@ const arranged=(l,o)=>{if(!o)return spread(l);const n=new Map(o.map((id,i)=>[Str
 const fetchPic=u=>{let e=seen.get(u);if(!e){const im=new Image;im.decoding='async';im.src=u;e={im,ok:false};e.done=im.decode().then(()=>{e.ok=true},()=>{seen.delete(u);throw 0});e.done.catch(()=>{});seen.set(u,e);if(seen.size>14){const k=seen.keys().next().value;seen.delete(k)}}return e};
 const first=p=>urls[p.file]?.thumb||p.small||src(p,'thumb');
 /* Views: f = the opening, one featured photo at a time. pick and all = the two galleries. q and p = a photo opened from each of them. */
-const list=()=>at.v=='all'||at.v=='p'?G:F,back={q:'pick',p:'all'};
-/* Small copy at once, then the sharper one, then the original itself. */
-let cur=null,warmed=Promise.resolve();const put=async p=>{if(cur===p.id)return;cur=p.id;const t=++turn,alt=p.caption||'Photo '+(at.i+1),set=u=>{const im=(seen.get(u)||kept.get(u))?.im.cloneNode()||Object.assign(new Image,{src:u});im.alt=alt;im.draggable=false;if(p.blur&&u==first(p))im.style.background=`url(${p.blur}) center/contain no-repeat`;$('pic').replaceChildren(im)};
- $('pic').dataset.id=p.id;const m=mid(p);if(!fetchPic(m).ok)set(first(p));const l=list(),near=[l[at.i+1],l[at.i-1]].filter(Boolean);
- try{await fetchPic(m).done;if(t!=turn)return;set(m)}catch{}if(!Z)await warmed;if(t!=turn)return;for(const n of near)fetchPic(mid(n));
- const b=best(p);if(b==m||navigator.connection?.saveData&&!Z)return;await new Promise(r=>setTimeout(r,350));if(t!=turn)return;const im=new Image;im.src=b;
- const stop=setInterval(()=>{if(t!=turn){clearInterval(stop);im.src=''}},200);try{await im.decode();if(t==turn){im.alt=alt;im.draggable=false;im.dataset.best='';$('pic').replaceChildren(im)}}catch{}clearInterval(stop)};
+const list=()=>at.v=='all'||at.v=='p'?G:F,back={q:'pick',p:'all'},home={f:'pick',...back};
+/* The light copy at once, then the original itself. While an opened photo's original is on its way it has the whole connection: every other download stops, and goes on once the original is there. It shows from the top down as it arrives. */
+let cur=null,warmed=Promise.resolve(),hot=0,go=()=>{},opening=null,last=0;const spare=new Map,had=new Set,thrift=()=>navigator.connection?.saveData,nap=ms=>new Promise(r=>setTimeout(r,ms));
+const drop=(u,v)=>{for(const[k,e]of[...spare])if(k!=u&&k!=v)e.halt();for(const[k,e]of seen)if(!e.ok&&k!=u&&k!=v)e.im.src='';if(opening&&opening.u!=u){opening.im.src='';opening=null}};
+const put=async p=>{if(cur===p.id)return;cur=p.id;const t=++turn,pic=$('pic'),m=mid(p),b=best(p),alt=p.caption||'Photo '+(at.i+1),quick=Date.now()-last<600;last=Date.now();hot=t;let over=false;
+ const set=u=>{const im=(seen.get(u)||kept.get(u))?.im.cloneNode()||Object.assign(new Image,{src:u});im.alt=alt;im.draggable=false;if(p.blur&&u==first(p))im.style.background=`url(${p.blur}) center/contain no-repeat`;if(over)pic.firstChild.replaceWith(im);else pic.replaceChildren(im)};
+ pic.dataset.id=p.id;const ready=seen.get(m)?.ok,calm=at.v=='f'&&!Z,own=b!=m&&(Z||!thrift());drop(b,calm||!own?m:b);set(ready?m:first(p));
+ /* The opening page shows a copy that is sharp for the screen first, and gets the featured gallery ready. */
+ const sharp=!ready&&(calm||!own||had.has(m))?fetchPic(m).done.then(()=>{if(t==turn&&cur===p.id&&!pic.querySelector('[data-best]'))set(m)},()=>{}):null;
+ if(calm)await Promise.race([Promise.all([sharp,warmed]),new Promise(r=>go=r)]);else if(!own)await sharp;else if(quick&&!spare.has(b))await nap(350);
+ if(t!=turn)return;
+ if(own){const im=spare.get(b)?.im||new Image;im.fetchPriority='high';im.draggable=false;opening={im,u:b};if(!im.src)im.src=b;pic.append(im);over=true;
+  try{await im.decode();if(t!=turn)return;im.alt=alt;im.dataset.best='';for(const x of[...pic.children])if(x!=im)x.remove()}catch{if(t!=turn)return;im.remove();over=false;try{await fetchPic(m).done;if(t!=turn)return;set(m)}catch{}}opening=null}
+ hot=0;rest()};
 const fitTitle=()=>{const t=$('t1');if(t.hidden)return;t.style.fontSize='';const w=t.parentNode.clientWidth-(innerWidth<=700?36:0),r=document.createRange();r.selectNodeContents(t);const k=w/r.getBoundingClientRect().width;if(k<1)t.style.fontSize=parseFloat(getComputedStyle(t).fontSize)*k*.99+'px'};
 const link=()=>at.v=='all'?'#all':at.v=='about'?'#about':at.v=='pick'?'#featured':at.v=='p'?'#all/'+G[at.i].id:at.v=='q'?'#featured/'+F[at.i].id:at.i?'#'+(at.i+1):location.pathname+location.search;
 const hung=v=>v=='all'||v=='pick',wall=v=>hung(v)||v=='about';
 const show=(to,how)=>{if(hung(at.v)&&!hung(to.v))scroll=scrollY;const from=at;if(hung(to.v)&&built!=to.v)scroll=0;at=to;const all=wall(at.v),l=list(),p=all?null:l[at.i];document.body.className=at.v=='pick'?'grid pick':all?'grid':'photo';
  $('view').hidden=all;$('all').hidden=!hung(at.v);$('note').hidden=at.v!='about';$('step').hidden=all;$('nav').hidden=!F.length;$('t1').hidden=!(at.v=='f'&&at.i==0&&S.title);$('goF').toggleAttribute('aria-current',at.v=='q'||at.v=='pick');$('goA').toggleAttribute('aria-current',at.v=='p'||at.v=='all');$('goN').toggleAttribute('aria-current',at.v=='about');$('goN').hidden=$('goN').previousElementSibling.hidden=!S.about;
  $('cap').textContent=p?.caption||'';$('cap').hidden=!p?.caption;$('full').hidden=!(p&&(p.orig||urls[p.file]?.orig));if(!$('full').hidden)$('full').href=src(p,'orig');
- if(p){$('num').textContent=`${at.i+1} / ${l.length}`;$('shut').hidden=at.v=='f';$('prev').disabled=!at.i;$('next').disabled=at.v!='f'&&at.i==l.length-1;$('pic').setAttribute('aria-label',(p.caption||'Photo '+(at.i+1))+'. Zoom in');document.documentElement.style.setProperty('--r',p.w/p.h);put(p)}else{turn++;if(!$('pic').querySelector('[data-best]'))cur=null}
+ if(p){$('num').textContent=`${at.i+1} / ${l.length}`;for(const i of['shut','shutw']){$(i).setAttribute('aria-label',home[at.v]=='all'?'All photos':'Featured gallery');$(i).title=$(i).getAttribute('aria-label')}$('prev').disabled=!at.i;$('next').disabled=at.v!='f'&&at.i==l.length-1;$('pic').setAttribute('aria-label',(p.caption||'Photo '+(at.i+1))+'. Zoom in');document.documentElement.style.setProperty('--r',p.w/p.h);put(p)}else{turn++;drop();if(!$('pic').querySelector('[data-best]'))cur=null;rest()}
  if(Z){if(all)unzoom();else place(1,0,0,'now')}fitTitle();if(how&&!draft)history[how](null,'',link());
- if(at.v=='about')scrollTo(0,0);else if(all){grid();scrollTo(0,scroll);if(back[from.v]==at.v){const c=$('all').children[from.i];c?.scrollIntoView({block:'nearest'});c?.focus({preventScroll:true})}}else scrollTo(0,0)};
+ if(at.v=='about')scrollTo(0,0);else if(all){grid();scrollTo(0,scroll);if(home[from.v]==at.v){const c=$('all').children[from.i];c?.scrollIntoView({block:'nearest'});c?.focus({preventScroll:true})}}else scrollTo(0,0)};
 const step=k=>{if(wall(at.v))return;const i=at.i+k;if(i<0)return;if(i>=list().length)return Z||show({v:back[at.v]||'all'},'pushState');show({v:at.v,i},'replaceState')};
 const cropOf=(im,p)=>{if(!p.crop)return;const[x,y,z]=p.crop,o=`${x*100}% ${y*100}%`;im.style.objectPosition=im.style.transformOrigin=o;im.style.transform=`scale(${z})`};
 /* The gallery loads only what is on screen and just below it, a few photos at a time and the nearest first, so a fast scroll never leaves a queue behind. Until a photo arrives, its place shows its own colour. */
 const line=new Set;let flying=0,soon=0;const landed=b=>{if(b.fly){b.fly=false;flying--;pump()}},far=b=>{const r=b.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight?r.top/1e4:Math.abs(r.top)+1e4};
-const pump=()=>{if(!soon)soon=setTimeout(()=>{soon=0;for(const[,b]of[...line].map(b=>[far(b),b]).sort((a,b)=>a[0]-b[0])){if(flying>=10)break;line.delete(b);b.fly=true;flying++;b.firstChild.src=first(b.p)}},30)};
+let rush=0,lastY=0,lastT=0;addEventListener('scroll',()=>{const n=performance.now();if(Math.abs(scrollY-lastY)>2.5*Math.max(8,n-lastT))rush=n;lastY=scrollY;lastT=n},{passive:true});
+const pump=()=>{if(!soon)soon=setTimeout(()=>{soon=0;if(performance.now()-rush<140)return pump();if(line.size)for(const e of[...spare.values()])if(e.idle)e.halt();for(const[,b]of[...line].map(b=>[far(b),b]).sort((a,b)=>a[0]-b[0])){if(flying>=10)break;line.delete(b);b.fly=true;flying++;b.firstChild.src=first(b.p)}if(!line.size&&!flying)rest()},30)};
 const eye=new IntersectionObserver(es=>{for(const e of es){const b=e.target;if(b.classList.contains('ok')){if(e.isIntersecting)sharpen(b)}else if(e.isIntersecting){if(!b.fly)line.add(b)}else{line.delete(b);if(b.fly){b.firstChild.removeAttribute('src');landed(b)}}}pump()},{rootMargin:'70% 0px'});
 /* Large places get a larger copy as soon as the light one is up. */
-const sharpen=b=>{if(b.sharp||b.clientWidth*Math.min(devicePixelRatio,2)*(b.p.crop?.[2]||1)<=760)return;b.sharp=true;const h=new Image;h.src=at.v=='pick'?mid(b.p):src(b.p,'thumb');h.decode().then(()=>{b.firstChild.onload=null;b.firstChild.src=h.src},()=>{})};
-/* The featured photos are fetched as soon as the site opens and kept ready, so their gallery is there at once: first the light copies, then the sharper ones. The first rows of All photos follow. */
+const sharpen=b=>{if(b.sharp||b.clientWidth*Math.min(devicePixelRatio,2)*(b.p.crop?.[2]||1)<=760)return;b.sharp=true;const h=new Image,u=at.v=='pick'?mid(b.p):src(b.p,'thumb'),k='#'+u;spare.set(k,{halt(){spare.delete(k);b.sharp=false;h.src=''}});h.src=u;h.decode().then(()=>{spare.delete(k);b.firstChild.onload=null;b.firstChild.src=h.src},()=>{})};
+/* The light copies of the featured photos are fetched as soon as the site opens and kept ready, so their gallery is there at once. */
 const kept=new Map,keep=(u,pr)=>{let e=kept.get(u);if(!e){const im=new Image;im.fetchPriority=pr;im.src=u;e={im,ok:false};e.done=im.decode().then(()=>{e.ok=true},()=>{kept.delete(u)});kept.set(u,e)}return e};
-const pull=u=>new Promise(r=>{const im=new Image;im.fetchPriority='low';im.onload=im.onerror=r;im.src=u;kept.set('+'+u,{im})});
-const warm=()=>{const all=Promise.all(F.slice(0,40).map(p=>keep(first(p),'high').done));warmed=Promise.race([all,new Promise(r=>setTimeout(r,12e3))]);if(!navigator.connection?.saveData)all.then(async()=>{for(const p of F.slice(0,15))await pull(mid(p));for(const p of G.slice(0,15))await keep(first(p),'low').done})};
+const warm=()=>{warmed=Promise.race([Promise.all(F.slice(0,40).map(p=>keep(first(p),'high').done)),nap(12e3)])};
+/* While nothing else needs the connection: the photos beside the opened one, the first rows of All photos and sharper featured photos, one at a time. */
+const pull=u=>new Promise(r=>{const im=new Image,end=x=>{im.onload=im.onerror=null;spare.delete(u);r(x)};im.fetchPriority='low';im.onload=im.onerror=()=>end();spare.set(u,{im,idle:true,halt(){end('again');im.src=''}});im.src=u;if(F.some(p=>mid(p)==u))kept.set('+'+u,{im})});
+const wanted=()=>{const l=list(),open=!wall(at.v),n=open&&l[at.i+1],q=open&&l[at.i-1],f=at.v=='f';return[n&&mid(n),n&&!f&&best(n),q&&mid(q),...G.slice(0,15).map(first),...F.slice(0,15).map(mid),n&&f&&best(n)].find(u=>u&&!had.has(u)&&!seen.get(u)?.ok&&!kept.get(u)?.ok)};
+let running=false;const rest=async()=>{if(draft||running)return;running=true;warm();if(!thrift()){await nap(300);await warmed;for(let u;hot!==turn&&!line.size&&!flying&&(u=wanted());)if(await pull(u)=='again')await nap(300);else{had.add(u);if(/small/.test(u))keep(u,'low')}}running=false};
 const grid=()=>{if(built==at.v)return;eye.disconnect();built=at.v;line.clear();flying=0;const one=at.v=='pick'?'q':'p';$('all').replaceChildren(...list().map((p,i)=>{const b=document.createElement('button'),im=new Image;im.decoding='async';im.alt=p.caption||'Photo '+(i+1);if(kept.get(first(p))?.ok){im.decoding='sync';im.src=first(p);b.classList.add('ok')}im.onload=()=>{b.classList.add('ok');landed(b);sharpen(b)};im.onerror=()=>{im.onerror=()=>landed(b);im.src=src(p,'thumb')};cropOf(im,p);b.style.background=p.blur&&!p.crop?`url(${p.blur}) center/cover`:p.tone||'';b.append(im);b.p=p;eye.observe(b);b.onclick=()=>show({v:one,i:list().indexOf(p)},'pushState');if(draft)sortable(b,im);return b}))};
 /* In the owner's preview, photos can be dragged into order (or moved with Alt and the arrow keys). */
 let held=null;const settle=()=>{const g=[...$('all').children].map(b=>b.p);if(g.every((p,i)=>p==list()[i]))return;const pick=at.v=='pick',ids=g.map(p=>p.id);if(pick)F=g;else G=g;parent.postMessage(pick?{front:ids}:{order:ids},location.origin)};
@@ -118,14 +138,14 @@ if(draft){document.documentElement.dataset.sort='';$('all').ondragover=e=>{if(!h
 const read=()=>{const h=location.hash.slice(1);if(h=='about'&&S.about)return{v:'about'};if(h=='all'||!F.length&&!h.startsWith('all/'))return{v:'all'};if(h=='featured')return{v:'pick'};for(const[k,l,v]of[['all/',G,'p'],['featured/',F,'q']])if(h.startsWith(k)){const i=l.findIndex(p=>p.id==h.slice(k.length));return i<0?{v:back[v]}:{v,i}}const i=+h-1;return{v:'f',i:F[i]?i:0}};
 /* ---- close look ---- */
 let Z=null,moved=false,tapped=0,base=null,kind='mouse';const root=document.documentElement,pts=new Map,lim=(v,a,b)=>Math.min(b,Math.max(a,v));
-const size=()=>{const W=innerWidth,H=innerHeight,r=parseFloat(root.style.getPropertyValue('--r')),fw=Math.min(W,H*r);return{W,H,fw,fh:fw/r,max:Math.max(4,1.5*($('pic').querySelector('img')?.naturalWidth||0)/fw)}};
+const size=()=>{const W=innerWidth,H=innerHeight,r=parseFloat(root.style.getPropertyValue('--r')),fw=Math.min(W,H*r);return{W,H,fw,fh:fw/r,max:Math.max(4,...[...$('pic').children].map(i=>1.5*i.naturalWidth/fw))}};
 const put3=(z,x,y,pace)=>{Z={z,x,y};root.dataset.zoom=z>1.01?'in':'';root.dataset.pace=pace||'';const s=$('pic').style;s.setProperty('--z',z);s.setProperty('--x',x+'px');s.setProperty('--y',y+'px');$('zout').disabled=z<=1.01;$('zin').disabled=z>=size().max-.01};
 const place=(z,x,y,pace)=>{const{W,H,fw,fh,max}=size();z=lim(z,1,max);const a=Math.max(0,(fw*z-W)/2),b=Math.max(0,(fh*z-H)/2);put3(z,lim(x,-a,a),lim(y,-b,b),pace)};
 const zoomTo=(z,cx,cy,pace)=>{z=lim(z,1,size().max);const px=cx-innerWidth/2,py=cy-innerHeight/2,k=z/Z.z;place(z,px-(px-Z.x)*k,py-(py-Z.y)*k,pace)};
 const near=()=>{const{W,fw}=size();return lim(W/fw,2.2,3.5)};
 /* It grows from where the photo is, towards the point that was clicked. */
 const zoom=(cx,cy,z)=>{const b=$('pic').getBoundingClientRect(),{W,H,fw,fh}=size(),r=fw/fh;for(const i of['step','low'])$(i).inert=true;put3(Math.min(b.width,b.height*r)/fw,b.x+b.width/2-W/2,b.y+b.height/2-H/2,'now');$('pic').getBoundingClientRect();if(!draft)history.pushState(null,'',location.href);
- if(z)zoomTo(z,cx,cy);else place(1,0,0);if(!$('pic').querySelector('[data-best]')&&navigator.connection?.saveData){cur=null;put(list()[at.i])}};
+ if(z)zoomTo(z,cx,cy);else place(1,0,0);if(!$('pic').querySelector('[data-best]')){const p=list()[at.i];drop(best(p));go();if(thrift()){cur=null;put(p)}}};
 const unzoom=()=>{Z=null;pts.clear();delete root.dataset.zoom;delete root.dataset.pace;for(const i of['step','low'])$(i).inert=false};
 const leave=()=>{if(draft)unzoom();else history.back()};
 $('pic').onclick=e=>{if(e.detail&&(swiped||moved||Date.now()-tapped<500))return;const c=e.detail?[e.clientX,e.clientY]:[innerWidth/2,innerHeight/2];if(!Z)zoom(...c,kind=='touch'?0:near());else tap(...c)};
@@ -136,7 +156,7 @@ const grip=()=>{const p=[...pts.values()];base={...Z,x0:(p[0][0]+(p[1]||p[0])[0]
 $('pic').onpointerdown=e=>{kind=e.pointerType;moved=pts.size>0;if(!Z||e.button)return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(kind!='touch')$('pic').setPointerCapture(e.pointerId);grip()};
 $('pic').onpointermove=e=>{if(!Z||!pts.has(e.pointerId)||pts.size>2)return;pts.set(e.pointerId,[e.clientX,e.clientY]);const b=base;grip();const n=base;base=b;if(!moved&&Math.hypot(n.x0-b.x0,n.y0-b.y0)<6)return;moved=true;const z=lim(b.d?b.z*n.d/b.d:b.z,1,size().max),k=z/b.z,X=innerWidth/2,Y=innerHeight/2;place(z,n.x0-X-(b.x0-X-b.x)*k,n.y0-Y-(b.y0-Y-b.y)*k,'now')};
 $('pic').onpointerup=$('pic').onpointercancel=e=>{if(!pts.delete(e.pointerId))return;if(pts.size)grip();else if(kind=='touch'&&!moved&&e.type=='pointerup'){tapped=Date.now();tap(e.clientX,e.clientY)}};
-$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);$('t2').onclick=()=>show({v:'f',i:0},'pushState');$('goF').onclick=()=>show({v:'pick'},'pushState');$('goA').onclick=()=>show({v:'all'},'pushState');$('goN').onclick=()=>show({v:'about'},'pushState');$('shut').onclick=()=>show({v:back[at.v]},'pushState');
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);$('t2').onclick=()=>show({v:'f',i:0},'pushState');$('goF').onclick=()=>show({v:'pick'},'pushState');$('goA').onclick=()=>show({v:'all'},'pushState');$('goN').onclick=()=>show({v:'about'},'pushState');$('shut').onclick=$('shutw').onclick=()=>show({v:home[at.v]},'pushState');
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key=='ArrowRight')step(1);else if(e.key=='ArrowLeft')step(-1);else if(Z&&(e.key=='+'||e.key=='='))$('zin').click();else if(Z&&e.key=='-')$('zout').click();else if(e.key=='Escape'&&Z)leave();else if(e.key=='Escape'&&back[at.v])show({v:back[at.v]},'pushState')});
 let tx=null,swiped=false;$('pic').addEventListener('touchstart',e=>{swiped=false;tx=e.touches.length==1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
 $('pic').addEventListener('touchend',e=>{if(!tx||Z?.z>1.01)return;const c=e.changedTouches[0],dx=c.clientX-tx[0],dy=c.clientY-tx[1];if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){swiped=true;setTimeout(()=>swiped=false,350);step(dx<0?1:-1)}},{passive:true});
@@ -145,10 +165,17 @@ look(document.documentElement.dataset.look);$('look').onclick=()=>look(document.
 const hint=e=>{if(!wall(at.v))return;const c=e.type=='mouseover'?e.target.closest('#all button'):null,p=c?.p;$('cap').textContent=p?.caption||'';$('cap').hidden=!p?.caption};$('all').onmouseover=$('all').onmouseleave=hint;
 history.scrollRestoration='manual';addEventListener('popstate',()=>{if(draft)return;if(Z){unzoom();history.replaceState(null,'',link());return}show(read())});addEventListener('resize',()=>{fitTitle();if(Z)place(Z.z,Z.x,Z.y,'now')});document.fonts.ready.then(fitTitle);
 const boot=(photos,site,id,view)=>{P=photos;S=site;built=false;F=P.filter(p=>p.feature).sort((a,b)=>a.feature-b.feature);G=arranged(P,S.order);$('t1').textContent=S.title;$('t2').textContent=S.title2;$('note').replaceChildren(...(S.about||'').split(/\n\s*\n/).map(t=>Object.assign(document.createElement('p'),{textContent:t.trim(),className:/^(©|copyright)/i.test(t.trim())?'by':''})));document.title=S.title2||S.title;
- let to=view?{v:view}:draft?at:read();if(id){const i=F.findIndex(p=>p.id==id);to=i<0?{v:'p',i:G.findIndex(p=>p.id==id)}:{v:'f',i}}if(!draft)warm();if(!wall(to.v)&&!(to.v=='p'?G:F)[to.i])to={v:F.length?'f':'all',i:0};show(to);document.fonts.load('200 58px Martel',S.title||'').then(fitTitle,()=>{})};
+ let to=view?{v:view}:draft?at:read();if(id){const i=F.findIndex(p=>p.id==id);to=i<0?{v:'p',i:G.findIndex(p=>p.id==id)}:{v:'f',i}}if(!wall(to.v)&&!(to.v=='p'?G:F)[to.i])to={v:F.length?'f':'all',i:0};if(!draft&&!back[to.v])warm();show(to);document.fonts.load('200 58px Martel',S.title||'').then(fitTitle,()=>{})};
 if(draft){addEventListener('message',e=>{if(e.origin==location.origin&&e.source==parent&&e.data?.photos){urls=e.data.urls;if(e.data.look)look(e.data.look);boot(e.data.photos,e.data.site,e.data.id,e.data.view)}});parent.postMessage('ready',location.origin)}
-else Promise.all([fetch('photos.json',{cache:'no-cache'}).then(r=>r.json()),fetch('site.json',{cache:'no-cache'}).then(r=>r.json())]).then(a=>{boot(...a);
+else{
+ /* A reload starts from what this browser already has, at the same place, and takes over anything new as soon as it arrives. */
+ const store=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}},where=()=>location.pathname+location.hash;
+ let old=store('flood-data'),y=0;try{const m=JSON.parse(sessionStorage.getItem('flood-place'));if(m&&m[0]==where()&&performance.getEntriesByType('navigation')[0]?.type=='reload')y=m[1]}catch{}
+ addEventListener('pagehide',()=>{try{sessionStorage.setItem('flood-place',JSON.stringify([where(),scrollY]))}catch{}});
+ const open=(t,y)=>{const[a,b]=JSON.parse(t).map(x=>JSON.parse(x));boot(a,b);if(y){scroll=y;scrollTo(0,y)}};
+ if(old)try{open(old,y)}catch{old=null}
+ fresh.then(a=>{const t=JSON.stringify(a);if(t!=old){open(t,old?scrollY:y);store('flood-data',t)}
  /* Anonymous visitor count (GoatCounter, no cookies), once the owner has added a code on the edit page. */
  if(/^[a-z0-9-]+$/i.test(S.stats||'')){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter=`https://${S.stats}.goatcounter.com/count`;document.body.append(g)}},
- ()=>$('msg').textContent='The photos could not be loaded. Please reload the page.');
+ ()=>{if(!old)$('msg').textContent='The photos could not be loaded. Please reload the page.'})}
 </script></body></html>
